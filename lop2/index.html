@@ -291,7 +291,7 @@ async function syncAll(){if(syncing||!window.FamDB)return;const d=FamDB.open('lo
   for(const r of S.results)if(!remote.has(r.id))await db.doc('results/'+r.id).set(r);
   try{const ws=await db.collection('weeks').get();dbWeeks=ws.docs.map(x=>x.data()).filter(w=>!validate(w).length)}catch(e){}
   try{const f=await db.doc('focus/all').get();const rf=f.exists?f.data():{};const merged=Object.assign({},rf,S.focus);if(JSON.stringify(merged)!==JSON.stringify(rf))await db.doc('focus/all').set(merged);S.focus=merged}catch(e){}
-  save();setSync('Đã lưu vào kho chung ✓');if(view.p!=='run')render()}catch(e){setSync('Chưa có mạng, đang lưu trên máy')}
+  save();setSync('Đã lưu vào kho chung ✓');if(view.p!=='run')render()}catch(e){setSync('Chưa nối được kho chung ('+FamDB.lastError()+'), đang lưu trên máy')}
  syncing=false}
 if(window.FamDB){FamDB.codeForm($('famCode'));syncAll();addEventListener('online',syncAll)}
 }
