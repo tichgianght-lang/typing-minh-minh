@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc học của Minh Hà và Minh Tú</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1b1a17);--card:light-dark(#fff,#27251f);--ink:light-dark(#2a2a2a,#f3efe6);--mut:light-dark(#6b665c,#b5ae9f);--sun:#ffc93c;--ha:#ff7a59;--tu:#1fa39a;--ok:#2e9e5b;--bad:#d64545;--line:light-dark(#eadfca,#3a372f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sun);color:#2a2a2a;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:28px;line-height:1.05;flex:1}
+main{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:8px 20px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2f5597;outline-offset:2px}
+.btn{background:#2f5597;color:#fff}.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+.big{font-size:22px;min-height:60px;padding:10px 28px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:20px}
+.kid{border-radius:28px;padding:28px;color:#fff;text-align:left;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;font-size:20px}
+.kid b{font-size:40px;line-height:1.05}
+.face{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:34px;font-weight:800}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin:14px 0}
+.sess{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.sess .n{width:56px;height:56px;border-radius:16px;background:var(--sun);color:#2a2a2a;display:grid;place-items:center;font-size:26px;font-weight:800;flex:none}
+.sess .t{flex:1 1 220px}.sess h3{margin:0;font-size:22px;line-height:1.2}
+.mut{color:var(--mut)}
+.done{color:var(--ok);font-weight:700}
+.q{font-size:26px;line-height:1.35;margin:8px 0 18px;white-space:pre-line}
+.bar{height:14px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+input.ans{font:inherit;font-size:32px;width:200px;max-width:100%;padding:8px 14px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.opt{background:var(--card);color:var(--ink);border:3px solid var(--line);font-size:24px;min-height:64px}
+.opt.sel{border-color:#2f5597;background:light-dark(#e6edfb,#26324a)}
+.fb{border-radius:18px;padding:14px 18px;margin-top:16px;font-size:20px}
+.fb.ok{background:light-dark(#e3f5ea,#1d3527);color:var(--ok)}.fb.no{background:light-dark(#fde8e8,#3a2020);color:light-dark(#a32a2a,#ff9d9d)}
+.star{color:#d99a00}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}th{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}
+.cal td,.cal th{text-align:center;border:1px solid var(--line);padding:4px;font-size:18px}
+textarea{width:100%;min-height:140px;font:14px/1.4 ui-monospace,monospace;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:10px}
+.pill{display:inline-block;border-radius:99px;padding:2px 12px;font-size:15px;background:var(--line)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.sum div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}.sum b{display:block;font-size:30px;line-height:1.1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a2a2a;color:#fff;padding:12px 20px;border-radius:14px;z-index:9}
+.steps li{margin:6px 0}
+@media(max-width:600px){.q{font-size:22px}.kid b{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="famCode"></div>
+<header><h1>Góc học của Minh Hà và Minh Tú</h1><span id="sync" class="pill" style="background:#fff3">Đang lưu trên máy này</span></header>
+<main id="app"><p>Đang mở…</p></main>
+<script src="../js/firebase-config.js"></script>
+<script src="../js/vendor/firebase-app-compat.js"></script>
+<script src="../js/vendor/firebase-auth-compat.js"></script>
+<script src="../js/vendor/firebase-firestore-compat.js"></script>
+<script src="../common/fam-db.js"></script>
+<script>
+{
+const KEY='mhmt-l2-v1';
+const KIDS={ha:{name:'Minh Hà',color:'var(--ha)',ch:'H'},tu:{name:'Minh Tú',color:'var(--tu)',ch:'T'}};
+const ERR=['Tính nhầm','Quên nhớ','Đọc sai đề','Chọn sai phép tính','Thiếu lời giải/đơn vị','Chưa hiểu dạng bài','Cẩu thả, chép sai số'];
+const CAL12='cal:2026-12';
+const SIGNS=['>','<','='];
+const n=(id,q,a,o={})=>Object.assign({id,type:'num',q,a},o);
+const m=(id,q,opts,a,o={})=>Object.assign({id,type:'mc',q,opts,a},o);
+const W1={id:'w1',title:'Tuần 1 (14/12 – 20/12/2026): Ôn thi học kỳ I',sessions:[
+{id:'b1',title:'Cộng, trừ có nhớ trong phạm vi 100',desc:'Tính nhẩm, đặt tính, so sánh, tính liên tiếp',qs:[
+n('1a','8 + 7 = ?',15),n('1b','9 + 6 = ?',15),n('1c','13 − 5 = ?',8),n('1d','16 − 9 = ?',7),
+n('1e','40 + 30 = ?',70),n('1g','90 − 50 = ?',40),n('1h','7 + 5 = ?',12),n('1i','14 − 8 = ?',6),
+n('2a','Đặt tính rồi tính:\n38 + 27 = ?',65,{tag:'carry'}),n('2b','Đặt tính rồi tính:\n46 + 54 = ?',100,{tag:'carry'}),
+n('2c','Đặt tính rồi tính:\n72 − 35 = ?',37,{tag:'carry',trap:43}),n('2d','Đặt tính rồi tính:\n80 − 26 = ?',54,{tag:'carry',trap:66}),
+n('2e','Đặt tính rồi tính:\n65 − 48 = ?',17,{tag:'carry',trap:23}),n('2g','Đặt tính rồi tính:\n29 + 19 = ?',48,{tag:'carry'}),
+m('3a','Chọn dấu đúng:\n45 + 18 … 60',SIGNS,0,{ex:'45 + 18 = 63, mà 63 > 60.'}),m('3b','Chọn dấu đúng:\n71 − 36 … 35',SIGNS,2,{ex:'71 − 36 = 35.'}),
+m('3c','Chọn dấu đúng:\n50 − 17 … 34',SIGNS,1,{ex:'50 − 17 = 33, mà 33 < 34.'}),m('3d','Chọn dấu đúng:\n26 + 26 … 52',SIGNS,2,{ex:'26 + 26 = 52.'}),
+n('4a','35 + 15 − 20 = ?',30),n('4b','64 − 24 + 9 = ?',49),n('4c','90 − 40 − 18 = ?',32),
+n('s1','Tính nhanh:\n17 + 28 + 3 + 2 = ?',50,{star:1,ex:'(17 + 3) + (28 + 2) = 20 + 30 = 50'}),n('s2','99 − 9 − 9 − 9 = ?',72,{star:1})]},
+{id:'b2',title:'Bài toán có lời văn',desc:'Nhiều hơn, ít hơn, thêm bớt',note:'Bé ghi đáp số vào máy. Bố mẹ nhắc bé nói hoặc viết thêm câu lời giải ra vở.',qs:[
+n('1','Lớp 2A có 18 bạn nam. Số bạn nữ nhiều hơn số bạn nam 5 bạn.\nHỏi lớp 2A có bao nhiêu bạn nữ?',23,{unit:'bạn',trap:13,ex:'18 + 5 = 23 (bạn)'}),
+n('2','Thùng thứ nhất có 45 lít dầu. Thùng thứ hai có ít hơn thùng thứ nhất 17 lít.\nHỏi thùng thứ hai có bao nhiêu lít dầu?',28,{unit:'lít',trap:62,ex:'45 − 17 = 28 (lít)'}),
+n('3','Một bao gạo nặng 50 kg. Mẹ đã bán 26 kg.\nHỏi bao gạo còn lại bao nhiêu ki-lô-gam?',24,{unit:'kg',trap:76,ex:'50 − 26 = 24 (kg)'}),
+m('4','Minh Tú có 32 viên bi, Minh Hà có 27 viên bi.\nBạn nào có nhiều bi hơn và nhiều hơn mấy viên?',['Minh Tú, nhiều hơn 5 viên','Minh Hà, nhiều hơn 5 viên','Minh Tú, nhiều hơn 15 viên','Minh Tú, nhiều hơn 59 viên'],0,{ex:'32 > 27, và 32 − 27 = 5 (viên).'}),
+n('5','Đàn gà nhà bà có 36 con, trong đó có 19 con gà trống, còn lại là gà mái.\nHỏi có bao nhiêu con gà mái?',17,{unit:'con',trap:55,ex:'36 − 19 = 17 (con)'}),
+n('s1','Lan có 15 cái kẹo. Lan cho em 4 cái, sau đó mẹ cho Lan thêm 6 cái.\nHỏi bây giờ Lan có bao nhiêu cái kẹo?',17,{star:1,unit:'cái',ex:'15 − 4 + 6 = 17 (cái)'}),
+n('s2','An và Bình có tất cả 40 nhãn vở. Nếu An cho Bình 5 nhãn vở thì hai bạn có số nhãn vở bằng nhau.\nHỏi lúc đầu An có bao nhiêu nhãn vở?',25,{star:1,unit:'nhãn vở',trap:20,ex:'Sau khi cho, mỗi bạn có 20 nhãn vở (20 + 20 = 40). Lúc đầu An có 20 + 5 = 25.'})]},
+{id:'b3',title:'Ki-lô-gam, lít, đường gấp khúc, xem giờ, xem lịch',desc:'Đo lường và thời gian',qs:[
+n('1a','25 kg + 17 kg = ? kg',42),n('1b','60 l − 35 l = ? l',25),n('1c','14 kg + 8 kg − 10 kg = ? kg',12),
+n('2','Đường gấp khúc ABCD có: AB dài 12 cm, BC dài 15 cm, CD dài 9 cm.\nĐường gấp khúc ABCD dài bao nhiêu xăng-ti-mét?',36,{unit:'cm',ex:'12 + 15 + 9 = 36 (cm)'}),
+m('3a','Kim giờ chỉ số 3, kim phút chỉ số 12.\nĐồng hồ chỉ mấy giờ?',['3 giờ','12 giờ 15 phút','12 giờ 3 phút'],0),
+m('3b','Kim giờ ở giữa số 8 và số 9, kim phút chỉ số 6.\nĐồng hồ chỉ mấy giờ?',['6 giờ 8 phút','8 giờ 30 phút','9 giờ 30 phút'],1,{ex:'Kim phút chỉ số 6 là 30 phút. Kim giờ chưa tới 9 nên là 8 giờ 30 phút (8 giờ rưỡi).'}),
+m('3c','15 giờ còn gọi là mấy giờ chiều?',['5 giờ chiều','3 giờ chiều','1 giờ chiều'],1,{ex:'15 − 12 = 3, nên 15 giờ là 3 giờ chiều.'}),
+m('3d','20 giờ còn gọi là mấy giờ tối?',['8 giờ tối','10 giờ tối','2 giờ tối'],0,{ex:'20 − 12 = 8, nên 20 giờ là 8 giờ tối.'}),
+m('4a','Xem lịch tháng 12.\nNgày 25 tháng 12 là thứ mấy?',['Thứ năm','Thứ sáu','Thứ bảy','Chủ nhật'],1,{ctx:CAL12}),
+n('4b','Xem lịch tháng 12.\nTháng 12 có bao nhiêu ngày?',31,{ctx:CAL12,unit:'ngày'}),
+n('4c','Hôm nay là thứ hai ngày 14 tháng 12.\nThứ hai tuần sau là ngày bao nhiêu?',21,{ctx:CAL12,ex:'14 + 7 = 21'}),
+n('4d','Xem lịch tháng 12.\nTháng 12 có mấy ngày chủ nhật?',4,{ctx:CAL12,ex:'Các ngày chủ nhật: 6, 13, 20, 27.'}),
+n('5a','1 ngày có bao nhiêu giờ?',24),n('5b','1 giờ có bao nhiêu phút?',60),
+n('s1','Một quả bí nặng bằng 2 quả dưa. Mỗi quả dưa nặng 4 kg.\nHỏi 2 quả bí nặng bao nhiêu ki-lô-gam?',16,{star:1,unit:'kg',trap:8,ex:'1 quả bí: 4 + 4 = 8 kg. 2 quả bí: 8 + 8 = 16 kg.'}),
+n('s2','Trên một đường thẳng có 4 điểm A, B, C, D theo thứ tự.\nCó bao nhiêu đoạn thẳng có hai đầu là hai trong bốn điểm đó?',6,{star:1,trap:3,ex:'AB, AC, AD, BC, BD, CD: 6 đoạn thẳng.'})]},
+{id:'b4',title:'Đề thi thử học kỳ I',desc:'Làm như thi thật, chấm thang 10 điểm',exam:1,note:'Đây là bài thi thử: máy chỉ báo đúng sai khi làm xong cả bài. Cố gắng làm trong 35 phút.',
+pts:{'1':.5,'2':.5,'3':.5,'4':.5,'5':.5,'6':.5,'7a':.5,'7b':.5,'7c':.5,'7d':.5,'8a':.5,'8b':.5,'8c':.5,'9':2,'10a':.5,'10b':.5,'10c':.5},qs:[
+m('1','Số liền sau của 79 là:',['78','80','81'],1),m('2','56 + 28 = ?',['74','84','94'],1),m('3','100 − 45 = ?',['55','65','45'],0),
+m('4','Số lớn nhất có hai chữ số khác nhau là:',['99','98','90'],1,{ex:'99 có hai chữ số giống nhau. Số lớn nhất có hai chữ số khác nhau là 98.'}),
+m('5','Trong phép tính 47 − 19 = 28, số 19 được gọi là:',['Số bị trừ','Số trừ','Hiệu'],1),m('6','Một tuần lễ có mấy ngày?',['5 ngày','7 ngày','10 ngày'],1),
+n('7a','Đặt tính rồi tính: 57 + 36 = ?',93,{tag:'carry'}),n('7b','Đặt tính rồi tính: 83 − 47 = ?',36,{tag:'carry',trap:44}),
+n('7c','Đặt tính rồi tính: 100 − 62 = ?',38,{tag:'carry'}),n('7d','Đặt tính rồi tính: 19 + 81 = ?',100,{tag:'carry'}),
+n('8a','Số nào? … + 25 = 60',35,{trap:85,ex:'60 − 25 = 35'}),n('8b','Số nào? 72 − … = 40',32,{trap:112,ex:'72 − 40 = 32'}),n('8c','Số nào? … − 18 = 27',45,{trap:9,ex:'27 + 18 = 45'}),
+n('9','Một cửa hàng buổi sáng bán được 38 kg đường. Buổi chiều bán được nhiều hơn buổi sáng 14 kg đường.\nHỏi buổi chiều cửa hàng bán được bao nhiêu ki-lô-gam đường?',52,{unit:'kg',trap:24,ex:'38 + 14 = 52 (kg)'}),
+n('10a','26 kg + 39 kg − 15 kg = ? kg',50),n('10b','70 l − 28 l + 6 l = ? l',48),n('10c','45 + 5 − 30 = ?',20),
+n('s1','Câu thưởng: Tìm số có hai chữ số, biết tổng hai chữ số bằng 9 và chữ số hàng chục hơn chữ số hàng đơn vị 3 đơn vị.',63,{star:1,trap:36,ex:'6 + 3 = 9 và 6 − 3 = 3. Hàng chục là 6, hàng đơn vị là 3: số 63.'})]},
+{id:'b5',title:'Toán tư duy vui và làm quen Scratch',desc:'Quy luật dãy số, suy luận, 15 phút Scratch',qs:[
+n('1a','Tìm số tiếp theo:\n2, 4, 6, 8, …',10),n('1b','Tìm số tiếp theo:\n5, 10, 15, 20, …',25),n('1c','Tìm số tiếp theo:\n50, 45, 40, 35, …',30),n('1d','Tìm số tiếp theo:\n11, 22, 33, 44, …',55),
+n('2a','Có 3 bạn, mỗi bạn bắt tay mỗi bạn khác đúng 1 lần.\nCó tất cả bao nhiêu cái bắt tay?',3,{trap:6,ex:'A–B, A–C, B–C: 3 cái bắt tay.'}),
+n('2b','Hà xếp hàng, đứng thứ 4 tính từ đầu hàng và thứ 3 tính từ cuối hàng.\nHàng có bao nhiêu bạn?',6,{trap:7,ex:'4 + 3 − 1 = 6, vì Hà được đếm 2 lần.'}),
+n('s1','Tìm số tiếp theo:\n1, 3, 6, 10, …',15,{star:1,ex:'Cộng thêm 2, 3, 4, rồi 5: 10 + 5 = 15.'}),
+n('s2','Vẽ một hình vuông ra giấy, kẻ 2 đường chéo.\nCó tất cả bao nhiêu hình tam giác?',8,{star:1,trap:4,ex:'4 tam giác nhỏ và 4 tam giác lớn (mỗi đường chéo chia hình vuông thành 2 tam giác).'})],
+extra:{title:'Làm quen Scratch (15 phút, bố mẹ ngồi cùng)',steps:['Mở trang scratch.mit.edu, bấm “Tạo”. Chú mèo là nhân vật.','Kéo khối “khi bấm vào lá cờ xanh” (màu vàng, mục Sự kiện).','Gắn dưới nó khối “di chuyển 10 bước” và khối “nói Xin chào! trong 2 giây”. Bấm lá cờ xanh.','Thử thách: đổi số 10 thành 100. Chuyện gì xảy ra? Làm sao để mèo đi lùi?']}}
+]};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function def(){return{v:1,weeks:[],results:[],focus:{},week:'w1'}}
+let S;try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'null')||{})}catch(e){S=def()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let dbWeeks=[],repoWeeks=[],db=null,dl=null;
+const weeks=()=>{const all=[W1,...repoWeeks,...S.weeks,...dbWeeks],seen={},out=[];for(const w of all){if(!seen[w.id]){seen[w.id]=1;out.push(w)}}return out};
+const getWeek=id=>weeks().find(w=>w.id===id)||W1;
+let view={p:'home'},run=null,tick=null;
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function attempts(kid,w,s){return S.results.filter(r=>r.kid===kid&&r.week===w&&r.session===s).sort((a,b)=>a.start<b.start?-1:1)}
+function calHTML(){const days=['Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy','Chủ nhật'];let h='<table class="cal"><tr>'+days.map(d=>`<th>${d}</th>`).join('')+'</tr><tr><td></td>';let col=1;for(let d=1;d<=31;d++){if(col===7){h+='</tr><tr>';col=0}h+=`<td>${d}</td>`;col++}return h+'</tr></table>'}
+const fmtTime=s=>`${Math.floor(s/60)} phút ${s%60} giây`;
+
+function render(){clearInterval(tick);const a=$('app');
+ if(view.p==='home')a.innerHTML=home();
+ else if(view.p==='kid')a.innerHTML=kidPage();
+ else if(view.p==='run')renderRun(a);
+ else if(view.p==='gate')a.innerHTML=gate();
+ else if(view.p==='parent')a.innerHTML=parent();
+ window.scrollTo(0,0);const f=a.querySelector('input.ans');if(f)f.focus();}
+
+function home(){return `<h2 style="font-size:30px;margin:0">Hôm nay ai học nào?</h2>
+<div class="kids">${Object.entries(KIDS).map(([k,v])=>{const c=S.results.filter(r=>r.kid===k).length;return `<button class="kid" style="background:${v.color}" data-act="kid" data-v="${k}"><span class="face" style="color:${v.color}">${v.ch}</span><span><b>${v.name}</b><br>${c?`Đã làm ${c} lượt bài`:'Bắt đầu học thôi!'}</span></button>`}).join('')}</div>
+<div class="row" style="margin-top:28px"><button class="ghost" data-act="gate">Dành cho bố mẹ</button></div>`}
+
+function kidPage(){const k=view.kid,K=KIDS[k],w=getWeek(S.week);const ws=weeks();
+ return `<div class="row"><button class="ghost" data-act="home">← Đổi bạn</button><h2 style="margin:0;font-size:30px;color:${K.color}">Chào ${K.name}!</h2></div>
+${ws.length>1?`<p><label>Tuần: <select id="wk" style="font:inherit;font-size:18px;padding:6px;border-radius:10px">${ws.map(x=>`<option value="${esc(x.id)}" ${x.id===w.id?'selected':''}>${esc(x.title)}</option>`).join('')}</select></label></p>`:''}
+<p class="mut" style="font-size:20px">${esc(w.title)}</p>
+${w.sessions.map((s,i)=>{const at=attempts(k,w.id,s.id),last=at[at.length-1];return `<div class="card sess"><div class="n">${i+1}</div><div class="t"><h3>${esc(s.title)}</h3><div class="mut">${esc(s.desc||'')}</div>${last?`<div class="done">✓ Đã làm: đúng ${last.correct}/${last.total}${last.starTotal?`, ⭐ ${last.starCorrect}/${last.starTotal}`:''}</div>`:''}</div><button class="btn big" data-act="start" data-v="${esc(s.id)}">${last?'Làm lại':'Bắt đầu'}</button></div>`}).join('')}`}
+
+function startRun(sid){const w=getWeek(S.week),s=w.sessions.find(x=>x.id===sid);
+ run={kid:view.kid,w,s,main:s.qs.filter(q=>!q.star),stars:s.qs.filter(q=>q.star),phase:'intro',i:0,ans:{},t0:0,secs:0,fb:null,sel:null,start:new Date().toISOString()};view={p:'run',kid:view.kid};render()}
+
+function curQ(){return run.phase==='main'?run.main[run.i]:run.stars[run.i]}
+function renderRun(a){const s=run.s,K=KIDS[run.kid];
+ if(run.phase==='intro'){a.innerHTML=`<div class="card"><h2 style="margin-top:0;font-size:30px">${esc(s.title)}</h2><p style="font-size:22px">${run.main.length} câu chính${run.stars.length?` và ${run.stars.length} câu ⭐ thử thách`:''}.</p>${s.note?`<p class="fb ok" style="color:inherit">${esc(s.note)}</p>`:''}<p class="mut">Đồng hồ bắt đầu chạy khi ${esc(K.name)} bấm “Bắt đầu làm”. Làm cẩn thận, không cần vội.</p><div class="row"><button class="btn big" data-act="go">Bắt đầu làm</button><button class="ghost" data-act="back">Quay lại</button></div></div>`;return}
+ if(run.phase==='mid'){a.innerHTML=`<div class="card"><h2 style="margin-top:0;font-size:32px">Xong phần chính rồi! 🎉</h2><p style="font-size:22px">Thời gian: ${fmtTime(run.secs)}</p><p style="font-size:22px">Có ${run.stars.length} câu <span class="star">⭐ thử thách</span> khó hơn. Con có muốn thử không?</p><div class="row"><button class="btn big" data-act="dostar">Thử câu ⭐</button><button class="ghost big" data-act="finish">Xong, xem kết quả</button></div></div>`;return}
+ if(run.phase==='done'){a.innerHTML=resultHTML(run.result);return}
+ const list=run.phase==='main'?run.main:run.stars,q=curQ(),star=run.phase==='star',fb=run.fb;
+ const pct=Math.round(run.i/list.length*100);
+ let inp='';
+ if(q.type==='mc')inp=`<div class="opts">${q.opts.map((o,i)=>`<button class="opt ${run.sel===i?'sel':''}" data-act="pick" data-v="${i}" ${fb?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
+ else inp=`<div class="row"><input class="ans" id="ans" inputmode="numeric" autocomplete="off" ${fb?'disabled':''} value="${esc(run.ans[q.id]?.given??'')}">${q.unit?`<span style="font-size:24px">${esc(q.unit)}</span>`:''}</div>`;
+ let f='';if(fb){const ok=fb.ok;f=`<div class="fb ${ok?'ok':'no'}">${ok?'Đúng rồi! Giỏi quá!':`Chưa đúng. Đáp án là <b>${esc(ansText(q))}</b>.`}${q.ex?`<div style="color:var(--ink)">${esc(q.ex)}</div>`:''}</div>`}
+ a.innerHTML=`<div class="row" style="justify-content:space-between"><span style="font-size:20px">${star?'<span class="star">⭐ Thử thách</span>':esc(K.name)} · Câu ${run.i+1}/${list.length}</span><span id="clock" class="pill"></span></div>
+<div class="bar" style="margin:10px 0 18px"><i style="width:${pct}%"></i></div>
+<div class="card">${q.ctx===CAL12?calHTML():''}<div class="q">${esc(q.q)}</div>${inp}${f}
+<div class="row" style="margin-top:20px">${fb?`<button class="btn big" data-act="next">Câu tiếp →</button>`:`<button class="btn big" data-act="check">${run.s.exam&&!star?'Trả lời':'Kiểm tra'}</button>`}</div></div>
+<button class="ghost" data-act="quit" style="margin-top:8px">Dừng lại (không lưu)</button>`;
+ const c=()=>{const e=$('clock');if(e&&run.phase==='main')e.textContent='⏱ '+fmtTime(Math.floor((Date.now()-run.t0)/1000))};c();tick=setInterval(c,1000)}
+
+function ansText(q){return q.type==='mc'?q.opts[q.a]:q.a+(q.unit?' '+q.unit:'')}
+function classify(q,given){if(q.type==='mc')return q.err||'Chưa hiểu dạng bài';const g=Number(given);if(q.trap!=null&&g===q.trap)return 'Chọn sai phép tính';if(q.tag==='carry'&&Math.abs(g-q.a)===10)return 'Quên nhớ';return 'Tính nhầm'}
+function check(){const q=curQ();let given;
+ if(q.type==='mc'){if(run.sel==null){toast('Con hãy chọn một đáp án nhé');return}given=run.sel}
+ else{const v=($('ans').value||'').trim().replace(',','.');if(v===''||isNaN(Number(v))){toast('Con hãy nhập một số nhé');$('ans').focus();return}given=Number(v)}
+ const ok=q.type==='mc'?given===q.a:Number(given)===Number(q.a);
+ run.ans[q.id]={qid:q.id,star:!!q.star,given:q.type==='mc'?q.opts[given]:given,right:ansText(q),ok,err:ok?'':classify(q,given)};
+ if(run.s.exam&&run.phase==='main'){next();return}
+ run.fb={ok};render()}
+function next(){run.fb=null;run.sel=null;run.i++;const list=run.phase==='main'?run.main:run.stars;
+ if(run.i>=list.length){if(run.phase==='main'){run.secs=Math.round((Date.now()-run.t0)/1000);run.phase=run.stars.length?'mid':'end';run.i=0;if(run.phase==='end'){finish();return}}else{finish();return}}render()}
+function finish(){const s=run.s,A=Object.values(run.ans),M=A.filter(x=>!x.star),T=A.filter(x=>x.star);
+ const r={id:`${run.kid}-${run.w.id}-${s.id}-${Date.now()}`,kid:run.kid,name:KIDS[run.kid].name,week:run.w.id,session:s.id,title:s.title,start:run.start,end:new Date().toISOString(),secs:run.secs,total:run.main.length,correct:M.filter(x=>x.ok).length,starTotal:run.stars.length,starTried:T.length,starCorrect:T.filter(x=>x.ok).length,answers:A};
+ if(s.pts){let p=0;for(const x of M)if(x.ok)p+=s.pts[x.qid]||0;r.score=Math.round(p*10)/10}
+ r.attempt=attempts(r.kid,r.week,r.session).length+1;
+ S.results.push(r);save();push(r);run.result=r;run.phase='done';render()}
+
+function resultHTML(r){const pct=Math.round(r.correct/r.total*100),wrong=r.answers.filter(x=>!x.ok);
+ const msg=pct===100?'Tuyệt vời! Đúng hết!':pct>=80?'Rất giỏi!':pct>=60?'Khá lắm, cố thêm chút nữa nhé!':'Mình cùng xem lại các câu sai nhé!';
+ const s=getWeek(r.week).sessions.find(x=>x.id===r.session)||{};
+ return `<div class="card"><h2 style="margin-top:0;font-size:34px">${msg}</h2>
+<div class="sum"><div>Đúng<b>${r.correct}/${r.total}</b></div><div>Thời gian<b>${Math.round(r.secs/60)} phút</b></div>${r.starTried?`<div>Câu ⭐<b>${r.starCorrect}/${r.starTotal}</b></div>`:''}${r.score!=null?`<div>Điểm<b>${r.score}/10</b></div>`:''}</div>
+${wrong.length?`<h3>Các câu cần xem lại</h3>${wrong.map(x=>{const q=s.qs?.find(y=>y.id===x.qid);return `<div class="fb no" style="color:var(--ink)"><div>${esc(q?q.q:x.qid)}</div><div>Con trả lời: <b>${esc(x.given)}</b> · Đáp án đúng: <b>${esc(x.right)}</b></div>${q&&q.ex?`<div class="mut">${esc(q.ex)}</div>`:''}</div>`}).join('')}`:''}
+${s.extra?`<h3>${esc(s.extra.title)}</h3><ol class="steps">${s.extra.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
+<p class="mut">Kết quả đã được lưu.</p><div class="row"><button class="btn big" data-act="back">Về trang của ${esc(r.name)}</button></div></div>`}
+
+function gate(){view.g=[3,4,5,6,7,8][Math.floor(Math.random()*6)];return `<div class="card"><h2 style="margin-top:0">Trang dành cho bố mẹ</h2><p>Bố mẹ trả lời: ${view.g} × 9 = ?</p><div class="row"><input class="ans" id="g" inputmode="numeric"><button class="btn big" data-act="gok">Vào</button><button class="ghost" data-act="home">Quay lại</button></div></div>`}
+
+function qShort(s,id){const q=s.qs.find(y=>y.id===id);if(!q)return id;const t=q.q.split('\n').pop();return (q.star?'⭐ ':'')+(t.length>45?t.slice(0,44)+'…':t)}
+function first(kid,w,s){return attempts(kid,w,s)[0]}
+function parent(){const ws=weeks();
+ const block=k=>{const K=KIDS[k];const all=S.results.filter(r=>r.kid===k);
+  const tot=all.reduce((a,r)=>a+r.total,0),cor=all.reduce((a,r)=>a+r.correct,0),sec=all.reduce((a,r)=>a+r.secs,0);
+  const errs={};all.forEach(r=>r.answers.forEach(x=>{if(!x.ok&&!x.star)errs[x.err]=(errs[x.err]||0)+1}));
+  const top=Object.entries(errs).sort((a,b)=>b[1]-a[1]);
+  return `<div class="card"><h2 style="margin-top:0;color:${K.color}">${K.name}</h2>
+<div class="sum"><div>Số lượt làm<b>${all.length}</b></div><div>Tỉ lệ đúng<b>${tot?Math.round(cor/tot*100)+'%':'–'}</b></div><div>Phút mỗi câu<b>${tot?(sec/60/tot).toFixed(1):'–'}</b></div><div>Câu ⭐ đúng<b>${all.reduce((a,r)=>a+r.starCorrect,0)}</b></div></div>
+${top.length?`<p>Lỗi hay gặp: ${top.map(([e,c])=>`<span class="pill">${esc(e)}: ${c}</span>`).join(' ')}</p>`:''}
+${ws.map(w=>`<h3>${esc(w.title)}</h3><div class="scroll"><table><tr><th>Buổi</th><th>Đúng (lần đầu)</th><th>Thời gian</th><th>⭐</th><th>Số lần làm</th><th>Câu sai (lần đầu)</th><th>Tập trung</th></tr>${w.sessions.map((s,i)=>{const at=attempts(k,w.id,s.id),r=at[0];const fk=`${k}|${w.id}|${s.id}`;
+ return `<tr><td>${i+1}. ${esc(s.title)}</td><td>${r?`${r.correct}/${r.total} (${Math.round(r.correct/r.total*100)}%)${r.score!=null?`<br>Điểm ${r.score}/10`:''}`:'<span class="mut">chưa làm</span>'}</td><td>${r?Math.round(r.secs/60)+' phút':''}</td><td>${r&&r.starTried?`${r.starCorrect}/${r.starTotal}`:''}</td><td>${at.length||''}${at.length>1?`<br><span class="mut">lần cuối ${at[at.length-1].correct}/${at[at.length-1].total}</span>`:''}</td><td>${r?r.answers.filter(x=>!x.ok).map(x=>`${esc(qShort(s,x.qid))}: ${esc(x.given)} → ${esc(x.right)} <span class="mut">(${esc(x.err)})</span>`).join('<br>'):''}</td><td>${r?`<select data-focus="${esc(fk)}" style="font:inherit;font-size:16px">${['','1','2','3','4','5'].map(v=>`<option ${String(S.focus[fk]||'')===v?'selected':''}>${v}</option>`).join('')}</select>`:''}</td></tr>`}).join('')}</table></div>`).join('')}</div>`};
+ return `<div class="row"><button class="ghost" data-act="home">← Về trang đầu</button><h2 style="margin:0">Kết quả học của hai bé</h2></div>
+<div class="card"><h3 style="margin-top:0">Lưu và gửi kết quả</h3><p id="syncInfo">${db?'Kết quả tự lưu vào kho chung của gia đình: laptop nào đã nhập mã gia đình cũng thấy. Muốn Claude nhận xét, bấm “Sao chép kết quả” rồi dán vào chat dự án HOC TAP.':'Máy này chưa nối kho chung nên kết quả chỉ lưu ở máy này. Muốn Claude nhận xét, bấm “Sao chép kết quả” rồi dán vào chat dự án HOC TAP.'}</p>
+<div class="row"><button class="btn" data-act="copy">Sao chép kết quả</button><button class="ghost" data-act="dl">Tải file kết quả</button></div><textarea id="out" readonly style="margin-top:10px;min-height:80px" hidden></textarea></div>
+${overview()}${block('ha')}${block('tu')}
+<div class="card"><h3 style="margin-top:0">Thêm bài tuần mới</h3><p class="mut">Dán nội dung tuần mới (gia sư gửi) vào đây rồi bấm “Thêm tuần”.</p><textarea id="jsonIn" spellcheck="false" placeholder='{"id":"w2","title":"Tuần 2 …","sessions":[…]}'></textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="import">Thêm tuần</button></div><div id="impMsg"></div></div>`}
+
+const TIPS={'Quên nhớ':'Ôn lại phép cộng, trừ có nhớ: cho bé gạch chân số nhớ khi đặt tính, mỗi ngày 5 phép.','Tính nhầm':'Thêm 3–5 phút tính nhẩm đầu buổi và tập thói quen thử lại kết quả.','Chọn sai phép tính':'Luyện đọc đề: gạch chân “nhiều hơn / ít hơn / còn lại”, nói to phép tính trước khi làm.','Chưa hiểu dạng bài':'Giảng lại dạng bài sai bằng đồ vật thật, rồi làm 3 câu tương tự.','Đọc sai đề':'Đọc đề 2 lần, chỉ tay theo từng chữ số.','Cẩu thả, chép sai số':'Tập soát bài 1 phút trước khi nộp.'};
+function kidWeek(k,w){const rs=w.sessions.map(s=>first(k,w.id,s.id)).filter(Boolean);if(!rs.length)return null;
+ const tot=rs.reduce((a,r)=>a+r.total,0),cor=rs.reduce((a,r)=>a+r.correct,0),sec=rs.reduce((a,r)=>a+r.secs,0);
+ const fs=w.sessions.map(s=>Number(S.focus[`${k}|${w.id}|${s.id}`])).filter(x=>x>0);
+ const errs={};rs.forEach(r=>r.answers.forEach(x=>{if(!x.ok&&!x.star)errs[x.err]=(errs[x.err]||0)+1}));
+ return{n:rs.length,of:w.sessions.length,pct:Math.round(cor/tot*100),spq:sec/tot,stars:rs.reduce((a,r)=>a+r.starCorrect,0),starT:rs.reduce((a,r)=>a+r.starTotal,0),focus:fs.length?(fs.reduce((a,b)=>a+b,0)/fs.length).toFixed(1):'–',errs}}
+function advice(k,d,o){if(!d)return 'Chưa có bài nào trong tuần này.';const t=[];const top=Object.entries(d.errs).sort((a,b)=>b[1]-a[1])[0];
+ if(d.n<d.of)t.push(`Còn ${d.of-d.n} buổi chưa làm, nên làm bù trước khi sang tuần mới.`);
+ if(top)t.push(`Lỗi nhiều nhất: ${top[0]} (${top[1]} câu). ${TIPS[top[0]]||''}`);
+ if(d.pct>=90&&d.starT&&d.stars/d.starT>=.5)t.push('Làm tốt cả câu ⭐: tuần tới có thể cho thêm câu thử thách.');
+ else if(d.pct<70)t.push('Tỉ lệ đúng dưới 70%: tuần tới nên giữ mức bài, làm lại các câu sai trước.');
+ if(o&&o.spq>0&&d.spq>o.spq*1.4)t.push('Làm chậm hơn bạn khá nhiều: chưa cần ép tốc độ, ưu tiên làm đúng.');
+ return t.join(' ')}
+function overview(){const ws=weeks().filter(w=>S.results.some(r=>r.week===w.id));
+ if(!ws.length)return `<div class="card"><h3 style="margin-top:0">Tổng hợp</h3><p class="mut">Khi hai bé làm bài, bảng so sánh, biểu đồ và gợi ý sẽ hiện ở đây.</p></div>`;
+ const bar=(k,v,l)=>`<div class="row" style="flex-wrap:nowrap;gap:8px"><span style="width:70px;flex:none">${KIDS[k].name.replace('Minh ','')}</span><div class="bar" style="flex:1;height:22px"><i style="width:${v==null?0:v}%;background:${KIDS[k].color}"></i></div><span style="width:110px;flex:none">${l}</span></div>`;
+ const lw=ws[ws.length-1],a=kidWeek('ha',lw),b=kidWeek('tu',lw);
+ return `<div class="card"><h3 style="margin-top:0">Tổng hợp theo tuần</h3>
+<p class="mut">Tính theo lần làm đầu tiên của mỗi buổi. Thanh dài hơn là đúng nhiều hơn.</p>
+${ws.map(w=>{const d={ha:kidWeek('ha',w),tu:kidWeek('tu',w)};return `<h4 style="margin:14px 0 6px">${esc(w.title)}</h4>${['ha','tu'].map(k=>bar(k,d[k]?.pct,d[k]?`${d[k].pct}% đúng`:'chưa làm')).join('')}
+<div class="scroll"><table style="margin-top:6px"><tr><th></th><th>Buổi đã làm</th><th>Tỉ lệ đúng</th><th>Phút/câu</th><th>Câu ⭐ đúng</th><th>Tập trung TB</th></tr>${['ha','tu'].map(k=>{const x=d[k];return `<tr><td>${KIDS[k].name}</td><td>${x?`${x.n}/${x.of}`:'0'}</td><td>${x?x.pct+'%':'–'}</td><td>${x?(x.spq/60).toFixed(1):'–'}</td><td>${x?`${x.stars}/${x.starT}`:'–'}</td><td>${x?x.focus:'–'}</td></tr>`}).join('')}</table></div>`}).join('')}
+<h4 style="margin:18px 0 6px">Gợi ý cho tuần tới (${esc(lw.title)})</h4>
+<p><b style="color:var(--ha)">Minh Hà:</b> ${esc(advice('ha',a,b))}</p><p><b style="color:var(--tu)">Minh Tú:</b> ${esc(advice('tu',b,a))}</p></div>`}
+
+function exportText(){const rs=S.results.map(r=>Object.assign({},r,{focus:S.focus[`${r.kid}|${r.week}|${r.session}`]||null,answers:r.answers.filter(x=>!x.ok).map(x=>({q:x.qid,star:x.star,given:x.given,right:x.right,err:x.err}))}));
+ return JSON.stringify({app:'mhmt-l2',exported:new Date().toISOString(),results:rs})}
+function validate(w){const E=[];if(!w||typeof w!=='object')return['Không phải một đối tượng JSON.'];if(!w.id||!w.title)E.push('Thiếu id hoặc title.');if(!Array.isArray(w.sessions)||!w.sessions.length)E.push('Thiếu danh sách sessions.');
+ (w.sessions||[]).forEach((s,i)=>{if(!s.id||!s.title||!Array.isArray(s.qs))E.push(`Buổi ${i+1} thiếu id, title hoặc qs.`);(s.qs||[]).forEach((q,j)=>{if(!q.id||!q.q||!['num','mc'].includes(q.type))E.push(`Buổi ${i+1}, câu ${j+1}: thiếu id, q hoặc type sai.`);if(q.type==='mc'&&(!Array.isArray(q.opts)||typeof q.a!=='number'))E.push(`Buổi ${i+1}, câu ${j+1}: câu chọn cần opts và a là số thứ tự.`);if(q.type==='num'&&typeof q.a!=='number')E.push(`Buổi ${i+1}, câu ${j+1}: đáp án a phải là số.`)})});return E}
+
+async function push(r){if(!db)return;try{await db.doc('results/'+r.id).set(r);setSync('Đã lưu vào kho chung ✓')}catch(e){setSync('Chưa gửi được, đã lưu trên máy')}}
+function setSync(t){const e=$('sync');if(e)e.textContent=t}
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,v=b.dataset.v;
+ if(a==='kid'){view={p:'kid',kid:v};render()}
+ else if(a==='home'){view={p:'home'};render()}
+ else if(a==='gate'){view={p:'gate'};render()}
+ else if(a==='gok'){if(Number($('g').value)===view.g*9){view={p:'parent'};render()}else toast('Chưa đúng')}
+ else if(a==='start')startRun(v);
+ else if(a==='go'){run.phase='main';run.t0=Date.now();render()}
+ else if(a==='back'||a==='quit'){run=null;view={p:'kid',kid:view.kid};render()}
+ else if(a==='pick'){run.sel=Number(v);render()}
+ else if(a==='check')check();
+ else if(a==='next')next();
+ else if(a==='dostar'){run.phase='star';run.i=0;render()}
+ else if(a==='finish')finish();
+ else if(a==='copy'){const t=exportText(),o=$('out');o.hidden=false;o.value=t;try{await navigator.clipboard.writeText(t);toast('Đã sao chép. Dán vào chat dự án nhé!')}catch(err){o.select();toast('Hãy bấm Ctrl+C để sao chép')}}
+ else if(a==='dl'){const t=exportText(),fn=`ket-qua-lop2-${new Date().toLocaleDateString('sv')}.json`;
+  if(dl){try{await dl.save({filename:fn,data:t});return}catch(err){toast('Không tải được, hãy dùng “Sao chép kết quả”');return}}
+  try{const u=URL.createObjectURL(new Blob([t],{type:'application/json'}));const x=document.createElement('a');x.href=u;x.download=fn;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(err){toast('Không tải được, hãy dùng “Sao chép kết quả”')}}
+ else if(a==='import'){const mEl=$('impMsg');let w;try{w=JSON.parse($('jsonIn').value)}catch(err){mEl.innerHTML=`<p class="fb no">Nội dung chưa đúng: ${esc(err.message)}</p>`;return}
+  const E=validate(w);if(E.length){mEl.innerHTML=`<div class="fb no">${E.map(esc).join('<br>')}</div>`;return}
+  S.weeks=S.weeks.filter(x=>x.id!==w.id).concat([w]);S.week=w.id;save();if(db){try{await db.doc('weeks/'+w.id).set(w)}catch(err){}}toast('Đã thêm '+w.title);render()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&view.p==='run'&&run){const b=document.querySelector('[data-act=check],[data-act=next]');if(b){e.preventDefault();b.click()}}else if(e.key==='Enter'&&view.p==='gate'){e.preventDefault();document.querySelector('[data-act=gok]').click()}});
+document.addEventListener('change',e=>{if(e.target.id==='wk'){S.week=e.target.value;save();render()}else if(e.target.dataset.focus){S.focus[e.target.dataset.focus]=e.target.value;save();if(db)db.doc('focus/all').set(S.focus).catch(()=>{})}});
+
+render();
+
+// Tuần mới đặt sẵn trong file tuan.json (Claude cập nhật trên GitHub) tự hiện ra
+fetch('tuan.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(ws=>{repoWeeks=(Array.isArray(ws)?ws:[]).filter(w=>!validate(w).length);if(repoWeeks.length&&view.p!=='run')render()}).catch(()=>{});
+
+let syncing=false;
+async function syncAll(){if(syncing||!window.FamDB)return;const d=FamDB.open('lop2');if(!d)return;syncing=true;db=d;setSync('Đang đồng bộ…');
+ try{const snap=await db.collection('results').get();const have=new Set(S.results.map(r=>r.id));
+  const remote=new Set();snap.docs.forEach(x=>{const r=x.data();remote.add(r.id);if(!have.has(r.id))S.results.push(r)});
+  for(const r of S.results)if(!remote.has(r.id))await db.doc('results/'+r.id).set(r);
+  try{const ws=await db.collection('weeks').get();dbWeeks=ws.docs.map(x=>x.data()).filter(w=>!validate(w).length)}catch(e){}
+  try{const f=await db.doc('focus/all').get();const rf=f.exists?f.data():{};const merged=Object.assign({},rf,S.focus);if(JSON.stringify(merged)!==JSON.stringify(rf))await db.doc('focus/all').set(merged);S.focus=merged}catch(e){}
+  save();setSync('Đã lưu vào kho chung ✓');if(view.p!=='run')render()}catch(e){setSync('Chưa có mạng, đang lưu trên máy')}
+ syncing=false}
+if(window.FamDB){FamDB.codeForm($('famCode'));syncAll();addEventListener('online',syncAll)}
+}
+</script>
+</body>
+</html>

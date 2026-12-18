@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc học của Minh Châu</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* VOICE: cheerful, warm, encouraging for a 9-year-old; calm and factual in the parent tab.
+   IDEA: a Vietnamese "vở ô li" exercise notebook with a sticker sheet of stars and medals.
+   PICTURE: the week's four lesson cards on squared notebook paper, each stamped by subject colour.
+   COLOUR and TYPE: ink blue band, sunflower sticker accent, coral for reminders; Baloo 2 titles, Nunito text.
+   LAYOUT: blue header band with stats, tabs, then cards grid; one-column quiz; stacks under 600px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf7,#121833);--paper:light-dark(#ffffff,#1b2346);--ink:light-dark(#1d2a57,#eef1ff);
+--muted:light-dark(#56608a,#aab3da);--line:light-dark(#dbe4ff,#2d3866);--grid:light-dark(#e9efff,#1a2142);
+--blue:#2f5bea;--blue2:light-dark(#2448c4,#8fa8ff);--sun:#ffc23a;--coral:#ff6b5b;--ok:#17a673;--bad:#e5484d;
+--en:#2f5bea;--math:#ff8a1f;--sci:#13a39a;--vn:#c2417a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;
+background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 24px,var(--bg) linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 100%}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:28px}h3{font-size:21px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:2px solid transparent;padding:8px 18px;font-weight:800}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{background:var(--blue);color:#fff;box-shadow:0 4px 0 #1b3a9e}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #1b3a9e}
+.btn.sun{background:var(--sun);color:#3a2a00;box-shadow:0 4px 0 #c48d10}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.danger{background:var(--bad);box-shadow:0 4px 0 #9b2226}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--blue);color:#fff;padding:22px 0 0}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.top p{margin:0;opacity:.9}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#ffffff22;border-radius:16px;padding:8px 14px;display:flex;gap:8px;align-items:center;font-weight:800}
+.stat svg{width:26px;height:26px}
+.stat b{font-size:22px;font-family:"Baloo 2"}
+nav{display:flex;gap:6px;margin-top:18px}
+nav button{background:#ffffff26;color:#fff;border-radius:16px 16px 0 0;padding:10px 22px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding:24px 0 60px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:20px}
+.notes{display:grid;gap:10px;margin-bottom:22px}
+.note{display:flex;gap:12px;align-items:flex-start;background:light-dark(#fff3ef,#3a2030);border:2px solid #ffc2b8;border-radius:16px;padding:12px 16px}
+.note.good{background:light-dark(#edfbf4,#173a2e);border-color:#9fe0c3}
+.note .dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--coral);margin-top:6px}
+.note.good .dot{background:var(--ok)}
+.weekbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.prog{height:16px;background:var(--line);border-radius:10px;overflow:hidden;flex:1 1 220px;max-width:420px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),#ff9f1c);border-radius:10px;transition:width .6s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.lesson{position:relative;display:flex;flex-direction:column;gap:8px;border-top:10px solid var(--c)}
+.lesson .tag{align-self:flex-start;background:var(--c);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:800}
+.lesson .meta{color:var(--muted);font-size:15px;margin:0}
+.lesson .done{position:absolute;top:-22px;right:12px;width:56px;height:56px;transform:rotate(12deg)}
+.lesson button{margin-top:auto}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:10px}
+.badge{text-align:center;padding:12px;border-radius:18px;border:2px dashed var(--line)}
+.badge svg{width:64px;height:64px}
+.badge.off{opacity:.45;filter:grayscale(1)}
+.badge b{display:block;font-size:15px;line-height:1.25}.badge small{color:var(--muted);font-size:13px}
+section+section{margin-top:28px}
+.theory{max-width:760px}
+.theory .box{background:var(--paper);border:2px solid var(--line);border-left:10px solid var(--c);border-radius:18px;padding:18px 22px}
+.theory p{margin:.4em 0}
+.passage{background:light-dark(#fffbe8,#2a2a1c);border:2px solid #ffe08a;border-radius:16px;padding:14px 18px;font-size:16px}
+.quiz{max-width:760px}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-weight:800}
+.qtext{font-size:21px;font-weight:800;margin:14px 0}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;background:var(--paper);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);font-weight:700}
+.opt[aria-pressed=true]{border-color:var(--blue);background:light-dark(#eaf0ff,#24346e)}
+.fill{width:100%;max-width:420px;min-height:52px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--paper);font-size:18px}
+.qnav{display:flex;gap:10px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
+.res{display:grid;gap:12px;margin-top:16px}
+.ritem{border-left:8px solid var(--ok)}.ritem.x{border-left-color:var(--bad)}
+.ritem p{margin:.25em 0}
+.big{font-family:"Baloo 2";font-size:clamp(44px,9vw,72px);line-height:1;color:var(--blue2)}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:16px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px}
+th{background:light-dark(#eef3ff,#222c55);font-weight:800}
+td.n{text-align:right;white-space:nowrap}
+tr.grp td{background:light-dark(#fff6d9,#2c2a1a);font-weight:800}
+select,input[type=date],input[type=text]{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--paper);font-size:16px}
+textarea{width:100%;min-height:200px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--paper);font:14px/1.45 ui-monospace,Menlo,monospace}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.muted{color:var(--muted)}.small{font-size:14px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800;background:var(--line)}
+.pill.up{background:#cdf3e2;color:#0d6b47}.pill.keep{background:#fff1c7;color:#7a5600}.pill.down{background:#ffd9d6;color:#9b2226}
+.scroll{overflow-x:auto}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:800;z-index:60;max-width:90vw}
+[hidden]{display:none!important}
+@media(max-width:600px){.hero{grid-template-columns:1fr}nav button{padding:10px 14px}table{font-size:13px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:800}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.prog i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="#ffc23a" stroke="#c48d10" stroke-width="1.2" stroke-linejoin="round"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 0-9z" fill="#ff6b5b"/><path d="M12 13c1 1.5 2 2.5 2 4a2 2 0 0 1-4 0c0-1.5 1-2 2-4z" fill="#ffc23a"/></symbol>
+<symbol id="medal" viewBox="0 0 64 64"><path d="M20 4h10l4 18h-10zM44 4H34l-4 18h10z" fill="#ff6b5b"/><circle cx="32" cy="40" r="20" fill="#ffc23a" stroke="#c48d10" stroke-width="3"/><circle cx="32" cy="40" r="13" fill="none" stroke="#fff6" stroke-width="3"/></symbol>
+<symbol id="stamp" viewBox="0 0 56 56"><circle cx="28" cy="28" r="25" fill="#17a673" stroke="#fff" stroke-width="3"/><path d="M16 29l8 8 16-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<div id="famCode"></div>
+<header>
+<div class="wrap">
+<div class="top">
+<div><h1 id="title">Góc học của Minh Châu</h1><p id="sub">Ôn thi vào lớp 6 Trường THCS Ngoại ngữ, mỗi ngày một chút</p></div>
+<div class="stats" id="stats"></div>
+</div>
+<div class="small" id="sync" style="opacity:.85;margin:4px 0">Đang lưu trên máy này</div>
+<div>
+</div>
+<nav role="tablist">
+<button role="tab" id="tab-kid" aria-selected="true" data-act="tab" data-v="kid">Học sinh</button>
+<button role="tab" id="tab-parent" aria-selected="false" data-act="tab" data-v="parent">Phụ huynh / Gia sư</button>
+</nav>
+</div>
+</header>
+<main class="wrap">
+<div id="kid"></div>
+<div id="parent" hidden></div>
+</main>
+<canvas id="fx"></canvas>
+<script src="../js/firebase-config.js"></script>
+<script src="../js/vendor/firebase-app-compat.js"></script>
+<script src="../js/vendor/firebase-auth-compat.js"></script>
+<script src="../js/vendor/firebase-firestore-compat.js"></script>
+<script src="../common/fam-db.js"></script>
+<script>
+{
+const DAYS=['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','Chủ nhật'];
+const SUBJ={en:['Tiếng Anh','var(--en)'],math:['Toán','var(--math)'],sci:['Khoa học tự nhiên','var(--sci)'],vn:['Tiếng Việt – KHXH','var(--vn)']};
+const STATUS={todo:'Chưa học',learning:'Đang học',passed:'Đã vượt qua tốt'};
+const PRI={high:'Cao',mid:'Trung bình',base:'Nền'};
+const TOPICS=[
+['Tiếng Anh (50 điểm)'],
+['en-vocab','Từ vựng theo chủ đề','high'],['en-tenses','Thì: hiện tại đơn, tiếp diễn, quá khứ đơn, tương lai','high'],['en-compare','So sánh, giới từ, đại từ, tính từ sở hữu','high'],['en-reading','Đọc hiểu đoạn 100–200 từ','high'],['en-cloze','Đọc điền từ','high'],['en-dialogue','Giao tiếp, hoàn thành hội thoại','mid'],['en-phonics','Ngữ âm: -s/-es, -ed, trọng âm','mid'],['en-sentence','Cấu trúc câu, sắp xếp câu','mid'],
+['Toán và Khoa học tự nhiên (25 điểm)'],
+['m-natural','Số tự nhiên, tính nhanh, dãy số','high'],['m-fraction','Phân số','high'],['m-decimal','Số thập phân, tỉ số phần trăm','high'],['m-classic','Toán điển hình: tổng–hiệu, tổng–tỉ, trung bình cộng','high'],['m-units','Đổi đơn vị đo','high'],['m-geometry','Hình học: chu vi, diện tích, thể tích','high'],['m-motion','Chuyển động đều','mid'],['m-logic','Bài toán thực tiễn, suy luận, biểu đồ','mid'],['sci','KHTN: chất, năng lượng, sinh vật, sức khỏe','mid'],
+['Tiếng Việt và Khoa học xã hội (25 điểm)'],
+['vn-reading','Đọc hiểu văn bản','high'],['vn-vocab','Từ vựng: đồng nghĩa, trái nghĩa, từ ghép, từ láy','high'],['vn-grammar','Từ loại, thành phần câu, câu ghép','high'],['vn-rhetoric','Biện pháp tu từ','mid'],['vn-spelling','Chính tả, dấu câu','mid'],['vn-structure','Cấu tạo văn bản','mid'],['khxh','Lịch sử, địa lí, đạo đức, kĩ năng sống','mid']];
+const TOPIC_NAME=Object.fromEntries(TOPICS.filter(t=>t.length>1).map(t=>[t[0],t[1]]));
+const PASSAGE="My name is Lan. I am ten years old and I live in Hà Nội with my family. There are five people in my family: my father, my mother, my older brother, my younger sister and me. My father is a doctor. He works at a hospital and he gets up very early. My mother is a teacher. She teaches English at a primary school. My brother, Nam, is fourteen. He loves football and he plays it every afternoon. My sister is only five, so she goes to kindergarten. At weekends, we often visit our grandparents in the countryside. I love my family very much.";
+const W1={id:'w1',title:'Tuần 1',builtin:true,sessions:[
+{id:'s1',day:0,subject:'en',title:'My family và thì hiện tại đơn',minutes:15,goal:'Thuộc 15 từ về gia đình và biết khi nào động từ thêm -s/-es.',
+theory:"**Từ vựng**\ngrandfather (ông) · grandmother (bà) · grandparents (ông bà) · parents (bố mẹ)\nbrother (anh/em trai) · sister (chị/em gái) · uncle (chú, bác, cậu) · aunt (cô, dì)\ncousin (anh chị em họ) · son (con trai) · daughter (con gái) · twins (sinh đôi)\nolder / younger (lớn hơn / nhỏ hơn) · only child (con một)\n\n*I have two younger sisters. They are twins.*\n\n**Thì hiện tại đơn** dùng cho thói quen, việc hằng ngày, sự thật.\n• I / You / We / They + **like**: *I like milk.*\n• He / She / It + **likes**: *She likes milk.*\n• Phủ định: *I don't like milk. She doesn't like milk.*\n• Câu hỏi: *Do you like milk? Does she like milk?*\n\n**Mẹo nhớ:** đã có doesn't hoặc Does thì động từ trở về nguyên mẫu. *She doesn't likes* là SAI.\nThêm **-es** khi động từ tận cùng bằng -o, -s, -x, -ch, -sh: go → goes, watch → watches. Riêng have → has.",
+questions:[
+{type:'mc',question:"My father's brother is my ___.",options:['aunt','uncle','cousin'],answer:1,level:1,topics:['en-vocab'],explain:"Anh/em trai của bố là chú hoặc bác: uncle. Aunt là cô, dì (con gái)."},
+{type:'mc',question:"My aunt's daughter is my ___.",options:['sister','cousin','mother'],answer:1,level:1,topics:['en-vocab'],explain:"Con của cô/dì là anh chị em họ: cousin."},
+{type:'mc',question:"My mother's mother is my ___.",options:['grandmother','aunt','daughter'],answer:0,level:1,topics:['en-vocab'],explain:"Mẹ của mẹ là bà: grandmother."},
+{type:'mc',question:"Hà and Tú were born on the same day. They are ___.",options:['cousins','parents','twins'],answer:2,level:2,topics:['en-vocab'],explain:"Sinh cùng một ngày là sinh đôi: twins. Giống Minh Hà và Minh Tú đó!"},
+{type:'mc',question:"My father and my mother are my ___.",options:['grandparents','parents','uncles'],answer:1,level:2,topics:['en-vocab'],explain:"Bố và mẹ gọi chung là parents. Grandparents là ông bà."},
+{type:'mc',question:"My sister ___ English.",options:['like','likes'],answer:1,level:1,topics:['en-tenses'],explain:"My sister = she, nên động từ thêm -s: likes."},
+{type:'mc',question:"My parents ___ to work by bus.",options:['go','goes'],answer:0,level:1,topics:['en-tenses'],explain:"My parents là số nhiều (they), động từ giữ nguyên: go."},
+{type:'mc',question:"Minh Châu ___ cartoons on Sunday.",options:['watch','watches'],answer:1,level:1,topics:['en-tenses'],explain:"Minh Châu = she. watch tận cùng -ch nên thêm -es: watches."},
+{type:'mc',question:"My brother ___ play football.",options:["don't","doesn't"],answer:1,level:2,topics:['en-tenses'],explain:"My brother = he, phủ định dùng doesn't."},
+{type:'mc',question:"___ your grandmother live in Hà Nội?",options:['Do','Does'],answer:1,level:2,topics:['en-tenses'],explain:"Your grandmother = she, câu hỏi dùng Does, và live giữ nguyên."},
+{type:'fill',question:"Viết dạng phủ định: Tú ___ (not play) the piano.",answer:["doesn't play","does not play"],level:2,topics:['en-tenses'],explain:"Tú = she, nên doesn't play. Không viết doesn't plays."},
+{type:'fill',question:"Viết dạng phủ định: We ___ (not have) English on Monday.",answer:["don't have","do not have"],level:2,topics:['en-tenses'],explain:"We dùng don't: We don't have English on Monday."},
+{type:'mc',question:"My mother's brother's son is my ___.",options:['uncle','brother','cousin'],answer:2,level:3,topics:['en-vocab'],explain:"Anh/em trai của mẹ là cậu (uncle); con trai của cậu là anh/em họ: cousin."},
+{type:'mc',question:"Which sentence is correct?",options:["She don't like milk.","She doesn't likes milk.","She doesn't like milk."],answer:2,level:3,topics:['en-tenses'],explain:"She đi với doesn't, và sau doesn't động từ giữ nguyên: like."},
+{type:'fill',question:"Lan ___ (wash) her face every morning.",answer:['washes'],level:3,topics:['en-tenses'],explain:"Lan = she, wash tận cùng -sh nên thêm -es: washes."}]},
+{id:'s2',day:1,subject:'math',title:'Tìm hai số khi biết tổng và hiệu',minutes:20,goal:'Nhớ công thức, vẽ sơ đồ đoạn thẳng và nhận ra dạng toán trong bài có lời văn.',
+theory:"Nếu biết **tổng** và **hiệu** của hai số thì:\n• **Số lớn = (Tổng + Hiệu) : 2**\n• **Số bé = (Tổng − Hiệu) : 2**\n\nCách hiểu: bớt phần hơn của số lớn đi thì hai số bằng nhau, nên (Tổng − Hiệu) là hai lần số bé.\n\n**Ví dụ:** Hai bạn có 50 nhãn vở, bạn A nhiều hơn bạn B 10 nhãn vở.\nA = (50 + 10) : 2 = 30; B = 50 − 30 = 20.\nThử lại: 30 + 20 = 50 và 30 − 20 = 10. Đúng!\n\n**Bẫy hay gặp:** đề không nói thẳng \"tổng\" (ví dụ \"chu vi\", \"tất cả\"), hoặc hai số khác đơn vị: phải đổi về cùng đơn vị trước.",
+questions:[
+{type:'mc',question:"Công thức tìm số lớn là:",options:['(Tổng − Hiệu) : 2','(Tổng + Hiệu) : 2','Tổng : 2 + Hiệu'],answer:1,level:1,topics:['m-classic'],explain:"Số lớn = (Tổng + Hiệu) : 2."},
+{type:'fill',question:"Tổng hai số là 80, hiệu là 20. Số lớn là bao nhiêu?",answer:['50'],level:1,topics:['m-classic'],explain:"(80 + 20) : 2 = 50."},
+{type:'fill',question:"Tổng hai số là 125, hiệu là 25. Số bé là bao nhiêu?",answer:['50'],level:1,topics:['m-classic'],explain:"(125 − 25) : 2 = 50."},
+{type:'fill',question:"Tổng số tuổi bố và con là 46. Bố hơn con 30 tuổi. Con bao nhiêu tuổi?",answer:['8'],level:1,topics:['m-classic'],explain:"Tuổi con là số bé: (46 − 30) : 2 = 8 tuổi."},
+{type:'fill',question:"Lớp 4A có 34 bạn, số bạn nam ít hơn số bạn nữ 4 bạn. Lớp có bao nhiêu bạn nam?",answer:['15'],level:2,topics:['m-classic'],explain:"Nữ = (34 + 4) : 2 = 19; nam = 34 − 19 = 15 bạn."},
+{type:'fill',question:"Châu và Hà có tất cả 56 viên kẹo, Châu nhiều hơn Hà 12 viên. Châu có bao nhiêu viên?",answer:['34'],level:2,topics:['m-classic'],explain:"Châu = (56 + 12) : 2 = 34 viên; Hà có 22 viên."},
+{type:'fill',question:"Hai thửa ruộng thu được 1 tấn 2 tạ thóc. Thửa thứ nhất nhiều hơn thửa thứ hai 200 kg. Thửa thứ nhất thu được bao nhiêu ki-lô-gam?",answer:['700','700kg','700 kg'],level:2,topics:['m-classic','m-units'],explain:"Đổi 1 tấn 2 tạ = 1 200 kg. Thửa thứ nhất = (1 200 + 200) : 2 = 700 kg."},
+{type:'fill',question:"Hình chữ nhật có chu vi 60 cm, chiều dài hơn chiều rộng 6 cm. Diện tích hình chữ nhật là bao nhiêu xăng-ti-mét vuông?",answer:['216','216cm2','216 cm2','216 cm²'],level:3,topics:['m-classic','m-geometry'],explain:"Nửa chu vi = 30 cm. Dài = (30 + 6) : 2 = 18 cm, rộng = 12 cm. Diện tích = 18 × 12 = 216 cm². Bẫy: lấy luôn 60 làm tổng."},
+{type:'mc',question:"Tổng hai số là số lớn nhất có hai chữ số. Hiệu là số lẻ nhỏ nhất có hai chữ số. Số bé là:",options:['55','44','50','45'],answer:1,level:3,topics:['m-classic','m-natural'],explain:"Tổng = 99, hiệu = 11. Số bé = (99 − 11) : 2 = 44. Đáp án 55 là số lớn, một phương án gây nhiễu."},
+{type:'fill',question:"Trung bình cộng của hai số là 45. Số lớn hơn số bé 16. Số lớn là bao nhiêu?",answer:['53'],level:3,topics:['m-classic'],explain:"Tổng = 45 × 2 = 90. Số lớn = (90 + 16) : 2 = 53."}]},
+{id:'s3',day:3,subject:'en',title:'Đọc hiểu và phát âm đuôi -s/-es',minutes:15,goal:'Phát âm đúng đuôi -s/-es và đọc hiểu một đoạn văn khoảng 110 từ.',passage:PASSAGE,
+theory:"**Ba cách đọc đuôi -s/-es**\n• /s/ khi từ kết thúc bằng âm /p/, /t/, /k/, /f/: cups, cats, books, laughs\n• /ɪz/ khi kết thúc bằng -s, -x, -ch, -sh, -ce, -ge: buses, boxes, watches, washes, oranges\n• /z/ với các âm còn lại: dogs, pens, plays, brothers\n\n**Mẹo nhớ:** \"Phải Tìm Kẹo Fruit\" (p, t, k, f) thì đọc /s/. Đặt tay lên cổ họng: /s/ không rung, /z/ có rung.\n\n**Bài đọc** (con đọc to một lần, chú ý các từ có -s/-es):\n" + PASSAGE + "\n\nTừ mới: hospital (bệnh viện), kindergarten (trường mẫu giáo), countryside (nông thôn), weekend (cuối tuần).",
+questions:[
+{type:'mc',question:"Chọn từ có phần -s/-es phát âm khác các từ còn lại.",options:['books','cats','dogs','maps'],answer:2,level:2,topics:['en-phonics'],explain:"dogs đọc /z/; books, cats, maps đọc /s/ (kết thúc bằng k, t, p)."},
+{type:'mc',question:"Chọn từ có phần -s/-es phát âm khác các từ còn lại.",options:['watches','boxes','buses','pens'],answer:3,level:2,topics:['en-phonics'],explain:"pens đọc /z/; ba từ còn lại đọc /ɪz/."},
+{type:'mc',question:"Chọn từ có phần -s/-es phát âm khác các từ còn lại.",options:['plays','cups','sisters','songs'],answer:1,level:2,topics:['en-phonics'],explain:"cups đọc /s/ (kết thúc bằng p); còn lại đọc /z/."},
+{type:'mc',question:"Chọn từ có phần -s/-es phát âm khác các từ còn lại.",options:['washes','likes','stops','helps'],answer:0,level:2,topics:['en-phonics'],explain:"washes đọc /ɪz/ (kết thúc bằng sh); còn lại đọc /s/."},
+{type:'mc',question:"How many people are there in Lan's family?",options:['four','five','six'],answer:1,level:1,topics:['en-reading'],passage:true,explain:"\"There are five people in my family\"."},
+{type:'mc',question:"What does Lan's father do?",options:['He is a teacher.','He is a farmer.','He is a doctor.'],answer:2,level:1,topics:['en-reading'],passage:true,explain:"\"My father is a doctor.\""},
+{type:'mc',question:"Lan's mother teaches ___.",options:['Maths','English','Music'],answer:1,level:1,topics:['en-reading'],passage:true,explain:"\"She teaches English at a primary school.\""},
+{type:'tf',question:"Nam plays football every morning.",answer:false,level:2,topics:['en-reading'],passage:true,explain:"Sai. Bài viết \"he plays it every afternoon\" (buổi chiều). Bẫy: đọc lướt dễ bỏ qua thời gian."},
+{type:'mc',question:"Why does Lan's sister go to kindergarten?",options:['Because she is only five.','Because she likes football.','Because her mother is a teacher.'],answer:0,level:2,topics:['en-reading'],passage:true,explain:"\"My sister is only five, so she goes to kindergarten.\" Từ so cho biết lí do ở phía trước."},
+{type:'mc',question:"Where do Lan's grandparents live?",options:['in Hà Nội','in the countryside','at a hospital'],answer:1,level:1,topics:['en-reading'],passage:true,explain:"\"we often visit our grandparents in the countryside\"."},
+{type:'mc',question:"In \"he plays it every afternoon\", the word \"it\" means ___.",options:['football','Nam','the afternoon'],answer:0,level:3,topics:['en-reading'],passage:true,explain:"Câu trước nói \"He loves football\", nên it thay cho football."},
+{type:'mc',question:"What is the best title for the passage?",options:["Lan's family","Lan's school","A day at the hospital"],answer:0,level:3,topics:['en-reading'],passage:true,explain:"Cả bài nói về các thành viên trong gia đình Lan."}]},
+{id:'s4',day:5,subject:'sci',title:'Tính chất của nước và bài suy luận',minutes:15,goal:'Nêu được tính chất của nước, giải thích hiện tượng đời sống; làm quen bài suy luận và dãy số.',
+theory:"Khoa học tự nhiên là 5 câu trong phần \"KHTN & Toán\" của bài PSA. Bài suy luận, dãy số là dạng vận dụng ở phần Toán.\n\n**Tính chất của nước**\n• Trong suốt, không màu, không mùi, không vị.\n• Không có hình dạng nhất định, có hình dạng của vật chứa nó.\n• Chảy từ cao xuống thấp, lan ra khắp mọi phía.\n• Thấm qua vải, giấy, đất; không thấm qua túi ni lông, kính, sành sứ.\n• Hòa tan muối, đường; không hòa tan cát, dầu ăn.\n• Có 3 thể: rắn (nước đá), lỏng, khí (hơi nước).\n\n**Ứng dụng:** mái nhà làm dốc vì nước chảy từ cao xuống thấp; áo mưa làm bằng vật liệu không thấm nước.\n\n**Bài suy luận:** kẻ bảng (hàng là người, cột là lựa chọn), gạch các ô \"không\" theo từng dữ kiện, ô còn lại là đáp án.",
+questions:[
+{type:'mc',question:"Nước có hình dạng như thế nào?",options:['Hình tròn','Hình dạng của vật chứa nó','Hình vuông'],answer:1,level:1,topics:['sci'],explain:"Nước không có hình dạng nhất định, đổ vào cốc thì có hình cái cốc."},
+{type:'mc',question:"Chất nào không tan trong nước?",options:['Muối','Đường','Cát'],answer:2,level:1,topics:['sci'],explain:"Cát không tan, nên có thể lọc để tách cát khỏi nước."},
+{type:'mc',question:"Nước thấm qua vật nào?",options:['Vải bông','Túi ni lông','Bát sứ'],answer:0,level:1,topics:['sci'],explain:"Vải bông thấm nước; ni lông và sứ thì không."},
+{type:'tf',question:"Nước sạch có màu trắng.",answer:false,level:2,topics:['sci'],explain:"Sai. Nước sạch trong suốt và không màu."},
+{type:'mc',question:"Vì sao mái nhà thường được làm dốc?",options:['Vì nước hòa tan được đường','Vì nước chảy từ cao xuống thấp','Vì nước không có mùi'],answer:1,level:2,topics:['sci'],explain:"Mái dốc giúp nước mưa chảy xuống nhanh, không đọng trên mái."},
+{type:'fill',question:"Nước ở thể rắn được gọi là gì?",answer:['nước đá','đá','băng'],level:1,topics:['sci'],explain:"Nước ở thể rắn là nước đá."},
+{type:'mc',question:"An, Bình, Chi mỗi bạn thích một môn khác nhau: Toán, Tiếng Anh, Khoa học. An không thích Toán và không thích Khoa học. An thích môn gì?",options:['Toán','Tiếng Anh','Khoa học'],answer:1,level:2,topics:['m-logic'],explain:"Loại Toán và Khoa học thì An thích Tiếng Anh."},
+{type:'mc',question:"(Tiếp câu trên) Bình không thích Toán. Vậy Chi thích môn gì?",options:['Toán','Tiếng Anh','Khoa học'],answer:0,level:3,topics:['m-logic'],explain:"An thích Tiếng Anh. Bình không thích Toán nên Bình thích Khoa học. Chi còn lại Toán."},
+{type:'fill',question:"Tìm số tiếp theo: 2, 5, 8, 11, ...",answer:['14'],level:1,topics:['m-logic','m-natural'],explain:"Mỗi số cộng thêm 3: 11 + 3 = 14."},
+{type:'fill',question:"Tìm số tiếp theo: 1, 2, 4, 7, 11, ...",answer:['16'],level:2,topics:['m-logic','m-natural'],explain:"Lần lượt cộng 1, 2, 3, 4, rồi 5: 11 + 5 = 16."},
+{type:'fill',question:"Tìm số tiếp theo: 3, 6, 12, 24, ...",answer:['48'],level:3,topics:['m-logic','m-natural'],explain:"Mỗi số gấp đôi số trước: 24 × 2 = 48."},
+{type:'mc',question:"Người ta làm áo mưa bằng ni lông vì:",options:['Ni lông không thấm nước','Ni lông hòa tan trong nước','Ni lông có màu đẹp'],answer:0,level:3,topics:['sci'],explain:"Áo mưa cần vật liệu không thấm nước để giữ người khô."}]}]};
+
+const BADGES=[
+['first','Bước chân đầu tiên','Hoàn thành buổi học đầu tiên'],
+['warrior','Chiến binh Ngoại ngữ nhí','Cả 2 buổi Tiếng Anh đạt từ 80%'],
+['math','Nhà toán học tí hon','Buổi Toán đạt từ 85%'],
+['scientist','Nhà khoa học nhí','Buổi Khoa học đạt từ 80%'],
+['perfect','Siêu sao 100%','Làm đúng hết một buổi'],
+['week','Hoàn thành Tuần 1','Xong cả 4 buổi trong tuần'],
+['streak3','Chăm chỉ 3 ngày','Chuỗi 3 ngày học']];
+
+const KEY='mc-ums-v1';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const monday=d=>addD(d,-((d.getDay()+6)%7));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').split(/\n\n+/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
+const fmtSec=s=>Math.floor(s/60)+' phút '+pad(s%60)+' giây';
+function def(){return{name:'Minh Châu',results:{},matrix:{},days:[],stars:0,badges:[],weeks:[],weekStart:{},difficulty:'auto',week:'w1'}}
+let S;
+try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'null')||{})}catch(e){S=def()}
+const saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+// ---- Kho chung gia đình (Firebase): tiến độ dùng chung giữa các laptop ----
+const SET_FIELDS=['name','matrix','difficulty','weekStart','weeks','week'];
+const setSig=x=>JSON.stringify(SET_FIELDS.map(k=>x[k]));
+function stamp(){const g=setSig(S);if(S._sig===undefined){S._sig=g;S.setAt=S.setAt||0}else if(S._sig!==g){S._sig=g;S.setAt=Date.now()}}
+stamp();
+let syncTimer=null;
+const save=()=>{stamp();saveLocal();clearTimeout(syncTimer);syncTimer=setTimeout(sync,1500)};
+let repoWeeks=[];
+const allWeeks=()=>{const seen={},out=[];for(const w of [W1,...repoWeeks,...S.weeks])if(!seen[w.id]){seen[w.id]=1;out.push(w)}return out};
+const getWeek=id=>allWeeks().find(w=>w.id===id)||W1;
+const rkey=(w,s)=>w+'-'+s;
+const weekStart=w=>S.weekStart[w]?parseD(S.weekStart[w]):monday(today());
+if(!S.weekStart.w1){S.weekStart.w1=ymd(monday(today()));S._sig=setSig(S);saveLocal()}
+const tStatus=id=>(S.matrix[id]&&S.matrix[id].status)||'todo';
+const tPri=id=>(S.matrix[id]&&S.matrix[id].priority)||(TOPICS.find(t=>t[0]===id)||[])[2]||'mid';
+const setTopic=(id,k,v)=>{S.matrix[id]=Object.assign({status:tStatus(id),priority:tPri(id)},S.matrix[id]||{},{[k]:v})};
+const best=r=>r&&r.length?Math.max(...r.map(a=>a.pct)):null;
+const last=r=>r&&r.length?r[r.length-1]:null;
+
+function sessionTopics(s){return[...new Set(s.questions.flatMap(q=>q.topics||[]))]}
+function levelFor(s){
+  if(S.difficulty!=='auto')return S.difficulty;
+  const tp=sessionTopics(s).filter(t=>TOPIC_NAME[t]);
+  if(tp.length&&tp.every(t=>tStatus(t)==='passed'))return'advanced';
+  const l=last(S.results[rkey(S.week,s.id)]);
+  if(l&&l.pct<70)return'basic';
+  return'standard';
+}
+const LV={basic:['Cơ bản',[1]],standard:['Chuẩn',[1,2]],advanced:['Nâng cao',[2,3]]};
+function pickQs(s,lv){
+  let qs=s.questions.map((q,i)=>Object.assign({idx:i},q)).filter(q=>LV[lv][1].includes(q.level||2));
+  if(qs.length<5)qs=s.questions.map((q,i)=>Object.assign({idx:i},q)).filter(q=>(q.level||2)<=(lv==='advanced'?3:2));
+  return qs;
+}
+
+function streak(){
+  const ds=[...new Set(S.days)].sort().reverse();if(!ds.length)return 0;
+  let prev=today(),n=0;
+  for(const s of ds){const d=parseD(s);const gap=Math.round((prev-d)/864e5);if(n===0?gap>2:gap>2)break;n++;prev=d}
+  return n;
+}
+
+const $=id=>document.getElementById(id);
+let tab='kid',view={name:'home'};
+function stats(){
+  $('stats').innerHTML=`<div class="stat"><svg><use href="#star"/></svg><span><b>${S.stars}</b> sao</span></div><div class="stat"><svg><use href="#flame"/></svg><span><b>${streak()}</b> ngày liên tiếp</span></div><div class="stat"><svg viewBox="0 0 64 64"><use href="#medal"/></svg><span><b>${S.badges.length}</b> huy hiệu</span></div>`;
+  $('title').textContent='Góc học của '+S.name;
+}
+
+function reminders(w){
+  const st=weekStart(w.id),t=today(),out=[];
+  const todo=w.sessions.filter(s=>!(S.results[rkey(w.id,s.id)]||[]).length);
+  const sched=new Set(w.sessions.map(s=>s.day));
+  let mk=null;for(let i=0;i<7;i++){const d=addD(t,i);const off=Math.round((d-st)/864e5);if(off>6)break;if(i===0||!sched.has(off)){mk=d;break}}
+  const mkTxt=mk?(+mk===+t?'hôm nay':DAYS[(mk.getDay()+6)%7]+' '+mk.getDate()+'/'+(mk.getMonth()+1)):'cuối tuần này';
+  for(const s of todo){const d=addD(st,s.day);
+    if(d<t)out.push(['',`Buổi <b>${esc(SUBJ[s.subject][0])}: ${esc(s.title)}</b> (${DAYS[s.day]}) mình chưa học. Mình học bù vào <b>${mkTxt}</b> nhé, chỉ khoảng ${s.minutes||15} phút thôi!`]);
+    else if(+d===+t)out.push(['good',`Hôm nay có buổi <b>${esc(SUBJ[s.subject][0])}: ${esc(s.title)}</b>. Cố lên ${esc(S.name)} ơi!`]);}
+  const end=addD(st,6);
+  if(todo.length&&t>=addD(st,5)&&t<=end)out.push(['',`Còn ${todo.length} buổi nữa là xong ${esc(w.title)}. Hoàn thành để nhận huy hiệu nhé!`]);
+  if(!todo.length)out.push(['good',`Tuyệt vời! ${esc(S.name)} đã hoàn thành cả ${esc(w.title)}.`]);
+  const sk=streak();
+  if(S.days.length&&sk===0)out.push(['','Chuỗi ngày học đã bị ngắt rồi. Học một buổi hôm nay là bắt đầu chuỗi mới ngay!']);
+  return out;
+}
+
+function renderKid(){
+  stats();const el=$('kid');
+  if(view.name==='theory')return renderTheory(el);
+  if(view.name==='quiz')return renderQuiz(el);
+  if(view.name==='result')return renderResult(el);
+  const w=getWeek(S.week);const st=weekStart(w.id);
+  const done=w.sessions.filter(s=>(S.results[rkey(w.id,s.id)]||[]).length).length;
+  const opts=allWeeks().map(x=>`<option value="${esc(x.id)}"${x.id===w.id?' selected':''}>${esc(x.title)}</option>`).join('');
+  el.innerHTML=`<div class="notes">${reminders(w).map(r=>`<div class="note ${r[0]}"><span class="dot"></span><div>${r[1]}</div></div>`).join('')}</div>
+<section><div class="weekbar"><div class="row"><h2 style="margin:0">Bài học tuần</h2><select id="weekSel" aria-label="Chọn tuần">${opts}</select></div>
+<div class="row" style="flex:1 1 260px;justify-content:flex-end"><span class="muted small">${done}/${w.sessions.length} buổi</span><div class="prog" role="progressbar" aria-valuenow="${done}" aria-valuemax="${w.sessions.length}"><i style="width:${w.sessions.length?done/w.sessions.length*100:0}%"></i></div></div></div>
+<div class="grid">${w.sessions.map(s=>{const r=S.results[rkey(w.id,s.id)]||[];const b=best(r);const d=addD(st,s.day);
+return`<article class="card lesson" style="--c:${SUBJ[s.subject][1]}">${r.length?'<svg class="done" aria-label="Đã xong"><use href="#stamp"/></svg>':''}
+<span class="tag">${esc(SUBJ[s.subject][0])}</span><h3>${esc(s.title)}</h3>
+<p class="meta">${DAYS[s.day]} ${d.getDate()}/${d.getMonth()+1} · khoảng ${s.minutes||15} phút · mức ${LV[levelFor(s)][0]}</p>
+<p class="meta">${r.length?`Điểm cao nhất: <b>${b}%</b> · đã làm ${r.length} lần`:'Chưa làm'}</p>
+<button class="btn${r.length?' ghost':''}" data-act="open" data-v="${esc(s.id)}">${r.length?'Làm lại':'Bắt đầu học'}</button></article>`}).join('')}</div></section>
+<section><h2>Bộ sưu tập huy hiệu</h2><div class="shelf">${BADGES.map(b=>`<div class="badge${S.badges.includes(b[0])?'':' off'}"><svg viewBox="0 0 64 64"><use href="#medal"/></svg><b>${b[1]}</b><small>${b[2]}</small></div>`).join('')}</div></section>`;
+}
+
+function curSession(){return getWeek(S.week).sessions.find(s=>s.id===view.sid)}
+function renderTheory(el){
+  const s=curSession();const lv=levelFor(s);const n=pickQs(s,lv).length;
+  el.innerHTML=`<div class="theory" style="--c:${SUBJ[s.subject][1]}"><button class="btn ghost" data-act="home">← Về danh sách</button>
+<h2 style="margin-top:16px">${esc(s.title)}</h2><p><b>Mục tiêu:</b> ${esc(s.goal||'')}</p>
+<div class="box">${fmt(s.theory||'')}</div>
+<p class="muted">Bài tập: ${n} câu · mức ${LV[lv][0]}. Con đọc kĩ lí thuyết cùng bố mẹ rồi bấm bắt đầu nhé.</p>
+<button class="btn sun" data-act="start">Bắt đầu làm bài</button></div>`;
+}
+function renderQuiz(el){
+  const s=curSession(),Q=view.q,q=Q.list[Q.i],a=Q.ans[Q.i];
+  let body='';
+  if(q.type==='mc')body=`<div class="opts">${q.options.map((o,i)=>`<button class="opt" aria-pressed="${a===i}" data-act="pick" data-v="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}</div>`;
+  else if(q.type==='tf')body=`<div class="opts">${[[true,'Đúng'],[false,'Sai']].map(([v,l])=>`<button class="opt" aria-pressed="${a===v}" data-act="tf" data-v="${v}">${l}</button>`).join('')}</div>`;
+  else body=`<input class="fill" id="fillIn" type="text" autocomplete="off" placeholder="Gõ câu trả lời" value="${esc(a||'')}">`;
+  el.innerHTML=`<div class="quiz"><div class="qhead"><span>${esc(s.title)}</span><span>Câu ${Q.i+1}/${Q.list.length}</span></div>
+<div class="prog" style="max-width:none;margin-top:8px"><i style="width:${(Q.i)/Q.list.length*100}%"></i></div>
+${q.passage&&s.passage?`<details class="passage" style="margin-top:14px" open><summary><b>Bài đọc</b></summary><p>${esc(s.passage)}</p></details>`:''}
+<p class="qtext">${esc(q.question)}</p>${body}
+<div class="qnav"><button class="btn ghost" data-act="prev"${Q.i?'':' disabled'}>← Câu trước</button>
+<button class="btn${Q.i===Q.list.length-1?' sun':''}" data-act="next">${Q.i===Q.list.length-1?'Nộp bài':'Câu tiếp →'}</button></div></div>`;
+  const f=$('fillIn');if(f){f.focus();f.addEventListener('input',e=>{Q.ans[Q.i]=e.target.value});f.addEventListener('keydown',e=>{if(e.key==='Enter')act('next')})}
+}
+const norm=x=>String(x).normalize('NFC').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?]+$/,'').replace(/\s/g,'');
+function correct(q,a){
+  if(q.type==='mc')return a===q.answer;
+  if(q.type==='tf')return a===q.answer;
+  const ans=Array.isArray(q.answer)?q.answer:[q.answer];
+  return a!=null&&ans.some(x=>norm(x)===norm(a));
+}
+function showAns(q,a){
+  if(q.type==='mc')return a==null?'(bỏ trống)':q.options[a];
+  if(q.type==='tf')return a==null?'(bỏ trống)':(a?'Đúng':'Sai');
+  return a&&String(a).trim()?a:'(bỏ trống)';
+}
+function rightAns(q){if(q.type==='mc')return q.options[q.answer];if(q.type==='tf')return q.answer?'Đúng':'Sai';return Array.isArray(q.answer)?q.answer[0]:q.answer}
+
+function praise(pct,s,secs){
+  const n=esc(S.name),sub=SUBJ[s.subject][0];
+  if(pct===100)return`Hoàn hảo! ${n} làm đúng tất cả. Đúng là ngôi sao ${sub}!`;
+  if(pct>=85)return`Xuất sắc, ${n}! Con nắm bài ${sub} rất chắc${secs<(s.minutes||15)*60?', lại còn làm nhanh nữa':''}.`;
+  if(pct>=70)return`Giỏi lắm ${n}! Con đã hiểu phần lớn bài. Xem lại vài câu sai là thành cao thủ.`;
+  if(pct>=50)return`${n} đã cố gắng rồi! Mình đọc lại lí thuyết và làm lại một lần nữa nhé, chắc chắn sẽ tiến bộ.`;
+  return`Không sao đâu ${n}, bài mới thì ai cũng cần luyện thêm. Mình học lại cùng bố mẹ rồi thử lần nữa nhé!`;
+}
+function submit(){
+  const s=curSession(),Q=view.q,w=S.week,k=rkey(w,s.id);
+  const secs=Math.round((Date.now()-Q.t0)/1000);
+  const marks=Q.list.map((q,i)=>correct(q,Q.ans[i]));
+  const nOk=marks.filter(Boolean).length,pct=Math.round(nOk/Q.list.length*100);
+  const first=!(S.results[k]||[]).length;
+  const earned=nOk+(first?5:0)+(pct===100?3:0);
+  (S.results[k]=S.results[k]||[]).push({t:Date.now(),date:ymd(today()),pct,ok:nOk,total:Q.list.length,secs,level:Q.lv,wrong:Q.list.filter((q,i)=>!marks[i]).map(q=>q.idx)});
+  S.stars+=earned;S.days.push(ymd(today()));
+  let msg='';
+  const tps=sessionTopics(s).filter(t=>TOPIC_NAME[t]);
+  if(pct>=85&&secs<=(s.minutes||15)*60*1.2){tps.forEach(t=>setTopic(t,'status','passed'));msg='Con đã vượt qua tốt các chuyên đề của buổi này. Lần sau bài sẽ ở mức Nâng cao!'}
+  else{tps.forEach(t=>{if(tStatus(t)==='todo')setTopic(t,'status','learning')});if(pct<70)msg='Lần sau mình sẽ làm bài mức Cơ bản để chắc kiến thức nền trước nhé.'}
+  const nb=checkBadges();save();
+  view={name:'result',sid:s.id,res:{marks,secs,pct,nOk,earned,msg,nb,list:Q.list,ans:Q.ans}};
+  renderKid();if(pct>=70||nb.length)confetti(pct>=85||nb.length?220:90);
+}
+function checkBadges(){
+  const w=W1,R=id=>S.results[rkey('w1',id)]||[],nb=[];
+  const has=b=>S.badges.includes(b),add=b=>{if(!has(b)){S.badges.push(b);nb.push(b)}};
+  if(Object.values(S.results).some(r=>r.length))add('first');
+  if((best(R('s1'))||0)>=80&&(best(R('s3'))||0)>=80)add('warrior');
+  if((best(R('s2'))||0)>=85)add('math');
+  if((best(R('s4'))||0)>=80)add('scientist');
+  if(Object.values(S.results).some(r=>r.some(a=>a.pct===100)))add('perfect');
+  if(w.sessions.every(s=>R(s.id).length))add('week');
+  if(streak()>=3)add('streak3');
+  return nb;
+}
+function renderResult(el){
+  const s=curSession(),r=view.res;
+  el.innerHTML=`<div class="quiz"><div class="card hero"><div class="big">${r.pct}%</div><div><h2>${praise(r.pct,s,r.secs)}</h2>
+<p>Đúng <b>${r.nOk}/${r.list.length}</b> câu · thời gian ${fmtSec(r.secs)} · nhận <b>${r.earned} sao</b>.</p>${r.msg?`<p class="muted">${r.msg}</p>`:''}
+${r.nb.map(b=>{const x=BADGES.find(y=>y[0]===b);return`<p><span class="pill up">Huy hiệu mới</span> <b>${x[1]}</b></p>`}).join('')}</div></div>
+<h3 style="margin-top:22px">Xem lại từng câu</h3><div class="res">${r.list.map((q,i)=>`<div class="card ritem${r.marks[i]?'':' x'}"><p><b>Câu ${i+1}.</b> ${esc(q.question)}</p>
+<p>Con trả lời: <b>${esc(showAns(q,r.ans[i]))}</b> ${r.marks[i]?'<span class="pill up">Đúng</span>':`<span class="pill down">Chưa đúng</span> · Đáp án: <b>${esc(rightAns(q))}</b>`}</p>
+<p class="muted">${esc(q.explain||'')}</p></div>`).join('')}</div>
+<div class="qnav"><button class="btn ghost" data-act="open" data-v="${esc(s.id)}">Làm lại</button><button class="btn" data-act="home">Về danh sách bài</button></div></div>`;
+  window.scrollTo(0,0);
+}
+
+function evalTag(r,s){
+  const l=last(r);if(!l)return'<span class="pill">Chưa làm</span>';
+  if(l.pct>85&&l.secs<=(s.minutes||15)*60)return'<span class="pill up">Tăng độ khó</span>';
+  if(l.pct>=70)return'<span class="pill keep">Giữ nhịp</span>';
+  return'<span class="pill down">Củng cố nền</span>';
+}
+function reportText(){
+  const w=getWeek(S.week);let t=`BÁO CÁO ${w.title.toUpperCase()} – ${S.name}\n`;
+  for(const s of w.sessions){const r=S.results[rkey(w.id,s.id)]||[];const l=last(r);
+    t+=`\nBuổi ${DAYS[s.day]} – ${SUBJ[s.subject][0]}: ${s.title}\n`;
+    if(!l){t+='  Chưa làm\n';continue}
+    t+=`  Lần gần nhất: ${l.ok}/${l.total} (${l.pct}%), ${fmtSec(l.secs)}, mức ${LV[l.level][0]}, ngày ${l.date}. Số lần làm: ${r.length}. Cao nhất: ${best(r)}%\n`;
+    if(l.wrong.length)t+='  Câu sai: '+l.wrong.map(i=>s.questions[i]?.question).join(' | ')+'\n';}
+  t+=`\nChuỗi ngày học: ${streak()} · Sao: ${S.stars} · Huy hiệu: ${S.badges.map(b=>BADGES.find(x=>x[0]===b)?.[1]).join(', ')||'chưa có'}`;
+  return t;
+}
+const SAMPLE={id:'w2',title:'Tuần 2',sessions:[{id:'s1',day:0,subject:'en',title:'Tên buổi học',minutes:15,goal:'Mục tiêu buổi học',theory:'**Lý thuyết** viết ở đây.\nXuống dòng bằng \\n, in đậm bằng **...**',passage:'(tùy chọn) đoạn văn cho câu đọc hiểu',questions:[{type:'mc',question:'Câu hỏi trắc nghiệm?',options:['A','B','C'],answer:1,level:1,topics:['en-vocab'],explain:'Giải thích'},{type:'tf',question:'Câu đúng/sai',answer:false,level:2,topics:['en-reading'],passage:true,explain:'Giải thích'},{type:'fill',question:'Câu điền từ',answer:['đáp án 1','cách viết khác'],level:3,topics:['en-tenses'],explain:'Giải thích'}]}]};
+function validate(w){
+  const E=[];if(!w||typeof w!=='object')return['Không phải một đối tượng JSON.'];
+  if(typeof w.id!=='string'||!w.id)E.push('Thiếu "id" của tuần.');if(w.id==='w1')E.push('"id" w1 đã dùng cho Tuần 1 có sẵn, hãy đặt id khác.');
+  if(typeof w.title!=='string')E.push('Thiếu "title".');
+  if(!Array.isArray(w.sessions)||!w.sessions.length)E.push('"sessions" phải là danh sách có ít nhất 1 buổi.');
+  else w.sessions.forEach((s,i)=>{const p=`Buổi ${i+1}: `;
+    if(typeof s.id!=='string')E.push(p+'thiếu "id".');if(!SUBJ[s.subject])E.push(p+'"subject" phải là en, math, sci hoặc vn.');
+    if(!(Number.isInteger(s.day)&&s.day>=0&&s.day<=6))E.push(p+'"day" là số 0 (Thứ 2) đến 6 (Chủ nhật).');
+    if(typeof s.title!=='string')E.push(p+'thiếu "title".');
+    if(!Array.isArray(s.questions)||!s.questions.length)E.push(p+'cần ít nhất 1 câu hỏi.');
+    else s.questions.forEach((q,j)=>{const c=p+`câu ${j+1}: `;
+      if(typeof q.question!=='string')E.push(c+'thiếu "question".');
+      if(q.type==='mc'){if(!Array.isArray(q.options)||q.options.length<2)E.push(c+'"options" cần ít nhất 2 lựa chọn.');if(!Number.isInteger(q.answer)||q.answer<0||q.answer>=(q.options||[]).length)E.push(c+'"answer" là số thứ tự lựa chọn, bắt đầu từ 0.')}
+      else if(q.type==='tf'){if(typeof q.answer!=='boolean')E.push(c+'"answer" là true hoặc false.')}
+      else if(q.type==='fill'){if(!(typeof q.answer==='string'||Array.isArray(q.answer)))E.push(c+'"answer" là chữ hoặc danh sách chữ.')}
+      else E.push(c+'"type" phải là mc, tf hoặc fill.');
+      if(q.level!=null&&![1,2,3].includes(q.level))E.push(c+'"level" là 1, 2 hoặc 3.');});});
+  return E;
+}
+function renderParent(){
+  stats();const el=$('parent');const w=getWeek(S.week);
+  const rows=w.sessions.map(s=>{const r=S.results[rkey(w.id,s.id)]||[];const l=last(r);
+    return`<tr><td>${DAYS[s.day]}</td><td><b>${esc(SUBJ[s.subject][0])}</b><br>${esc(s.title)}</td><td class="n">${r.length}</td><td class="n">${l?`${l.ok}/${l.total} (${l.pct}%)`:''}</td><td class="n">${l?fmtSec(l.secs):''}</td><td class="n">${r.length?best(r)+'%':''}</td><td>${evalTag(r,s)}</td></tr>`}).join('');
+  const wc={};for(const s of w.sessions)for(const a of S.results[rkey(w.id,s.id)]||[])for(const i of a.wrong){const k=s.id+'|'+i;wc[k]=(wc[k]||0)+1}
+  const top=Object.entries(wc).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,n])=>{const [sid,i]=k.split('|');const s=w.sessions.find(x=>x.id===sid);const q=s.questions[+i];return`<li>${esc(q.question)} <span class="muted small">(sai ${n} lần · ${esc((q.topics||[]).map(t=>TOPIC_NAME[t]||t).join(', '))})</span></li>`}).join('');
+  const lasts=w.sessions.map(s=>last(S.results[rkey(w.id,s.id)])).filter(Boolean);
+  const avg=lasts.length?Math.round(lasts.reduce((a,b)=>a+b.pct,0)/lasts.length):null;
+  const verdict=avg==null?'Chưa có dữ liệu tuần này.':avg>85?`Trung bình ${avg}%: con tiếp thu tốt. Nên đẩy nhanh tiến độ, các chuyên đề đạt yêu cầu đã tự chuyển sang mức Nâng cao.`:avg>=70?`Trung bình ${avg}%: con nắm được bài. Giữ nhịp và xem lại các câu hay sai.`:`Trung bình ${avg}%: con còn hổng kiến thức. Giữ nhịp, làm lại bài ở mức Cơ bản trước khi sang bài mới.`;
+  const mrows=TOPICS.map(t=>t.length===1?`<tr class="grp"><td colspan="4">${t[0]}</td></tr>`:`<tr><td>${t[1]}</td><td><select data-act="pri" data-v="${t[0]}" aria-label="Ưu tiên">${Object.entries(PRI).map(([k,v])=>`<option value="${k}"${tPri(t[0])===k?' selected':''}>${v}</option>`).join('')}</select></td><td><select data-act="status" data-v="${t[0]}" aria-label="Trạng thái">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}"${tStatus(t[0])===k?' selected':''}>${v}</option>`).join('')}</select></td><td>${tStatus(t[0])==='passed'?'<span class="pill up">Bài sẽ ở mức Nâng cao</span>':''}</td></tr>`).join('');
+  el.innerHTML=`<section><h2>Báo cáo ${esc(w.title)}</h2><p>${verdict}</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Ngày</th><th>Buổi học</th><th>Số lần</th><th>Lần gần nhất</th><th>Thời gian</th><th>Cao nhất</th><th>Đánh giá</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="small muted">Quy tắc: trên 85% và làm trong thời gian dự kiến thì tăng độ khó; 70–85% giữ nhịp; dưới 70% củng cố nền.</p>
+${top?`<h3>Câu con hay sai</h3><ul>${top}</ul>`:''}
+<div class="row"><button class="btn" data-act="copyReport">Sao chép báo cáo gửi gia sư</button><span class="muted small">Dán vào tin nhắn để nhận bài tuần sau phù hợp.</span></div>
+<textarea id="repBox" readonly hidden></textarea></section>
+<section><h2>Cài đặt</h2><div class="card"><div class="row"><label>Tên học sinh <input type="text" id="nameIn" value="${esc(S.name)}"></label>
+<label>Độ khó <select id="diffSel">${[['auto','Tự động theo kết quả'],['basic','Cơ bản'],['standard','Chuẩn'],['advanced','Nâng cao']].map(([k,v])=>`<option value="${k}"${S.difficulty===k?' selected':''}>${v}</option>`).join('')}</select></label>
+<label>Ngày bắt đầu ${esc(w.title)} <input type="date" id="startIn" value="${ymd(weekStart(w.id))}"></label></div>
+<p class="small muted">"Tự động": chuyên đề đã vượt qua tốt thì ra câu Nâng cao; lần gần nhất dưới 70% thì ra câu Cơ bản. Lịch học dựa vào ngày bắt đầu tuần để nhắc buổi bị lỡ.</p></div></section>
+<section><h2>Ma trận khung kiến thức UMS</h2><p class="muted">Chuyên đề theo cấu trúc bài PSA. Chọn "Đã vượt qua tốt" để bài tập của chuyên đề đó tự nâng lên mức Nâng cao. App cũng tự chuyển khi con đạt trên 85% đúng giờ.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Chuyên đề</th><th>Ưu tiên</th><th>Trạng thái</th><th>Ghi chú</th></tr></thead><tbody>${mrows}</tbody></table></div></section>
+<section><h2>Thêm bài tuần mới</h2><p class="muted">Dán nội dung JSON của tuần mới (gia sư gửi) vào đây. Mã chuyên đề trong "topics" lấy từ ma trận ở trên, ví dụ en-vocab, m-fraction, sci.</p>
+<textarea id="jsonIn" placeholder="Dán JSON vào đây" spellcheck="false"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn" data-act="import">Thêm tuần</button><button class="btn ghost" data-act="sample">Xem mẫu JSON</button></div><div id="impMsg"></div>
+${S.weeks.length?`<h3 style="margin-top:18px">Tuần đã thêm</h3><ul>${S.weeks.map(x=>`<li>${esc(x.title)} (${x.sessions.length} buổi) <button class="btn ghost" data-act="delWeek" data-v="${esc(x.id)}">Xóa</button></li>`).join('')}</ul>`:''}</section>
+<section><h2>Dữ liệu</h2><p class="muted small">${window.FamDB&&FamDB.open('lop4')?'Tiến độ tự lưu vào kho chung của gia đình: con học ở laptop nào đã nhập mã gia đình cũng thấy.':'Máy này chưa nối kho chung (chưa nhập mã gia đình) nên tiến độ chỉ lưu trên máy này.'}</p>
+<h3>Chuyển dữ liệu từ bản cũ trên Claude</h3><p class="muted small">Ở bản cũ, vào Phụ huynh / Gia sư › Dữ liệu › “Sao chép dữ liệu để chuyển sang bản web”, rồi dán vào ô dưới đây. Gộp không xoá gì, gộp nhiều lần cũng không bị trùng.</p>
+<textarea id="oldIn" placeholder="Dán dữ liệu bản cũ vào đây" spellcheck="false"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn" data-act="mergeOld">Gộp dữ liệu cũ</button><button class="btn ghost" data-act="exportAll">Sao chép toàn bộ dữ liệu (dự phòng)</button></div><div id="oldMsg"></div>
+<p style="margin-top:18px"><button class="btn danger" data-act="reset" id="resetBtn">Xóa toàn bộ tiến độ</button></p></section>`;
+  $('nameIn').addEventListener('change',e=>{S.name=e.target.value.trim()||'Minh Châu';save();stats()});
+  $('diffSel').addEventListener('change',e=>{S.difficulty=e.target.value;save()});
+  $('startIn').addEventListener('change',e=>{if(e.target.value){S.weekStart[w.id]=e.target.value;save()}});
+}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+let resetArm=0;
+function act(a,v,el){
+  if(a==='exportAll'){const t=JSON.stringify({app:'mc-ums',state:S});const b=$('oldIn');b.value=t;b.select();try{navigator.clipboard.writeText(t).then(()=>toast('Đã sao chép'),()=>toast('Bấm Ctrl+C để sao chép'))}catch(e){}return}
+  if(a==='mergeOld'){const m=$('oldMsg');let o;try{o=JSON.parse($('oldIn').value)}catch(e){m.innerHTML='<p class="pill down">Nội dung chưa đúng, hãy dán lại toàn bộ.</p>';return}
+    const st=o&&o.state?o.state:o;if(!st||typeof st.results!=='object'){m.innerHTML='<p class="pill down">Không thấy dữ liệu học tập trong nội dung này.</p>';return}
+    const n0=Object.values(S.results).reduce((a,r)=>a+r.length,0);
+    S=mergeState(S,Object.assign(def(),st,{setAt:Date.now()}));stamp();checkBadges();save();renderParent();
+    const n1=Object.values(S.results).reduce((a,r)=>a+r.length,0);toast('Đã gộp: thêm '+(n1-n0)+' lần làm bài');return}
+  if(a==='tab'){tab=v;$('kid').hidden=v!=='kid';$('parent').hidden=v!=='parent';$('tab-kid').setAttribute('aria-selected',v==='kid');$('tab-parent').setAttribute('aria-selected',v==='parent');v==='kid'?renderKid():renderParent();return}
+  if(a==='home'){view={name:'home'};renderKid();return}
+  if(a==='open'){view={name:'theory',sid:v};renderKid();window.scrollTo(0,0);return}
+  if(a==='start'){const s=curSession(),lv=levelFor(s);const list=pickQs(s,lv);view={name:'quiz',sid:s.id,q:{list,ans:new Array(list.length).fill(null),i:0,t0:Date.now(),lv}};renderKid();return}
+  if(a==='pick'){view.q.ans[view.q.i]=+v;renderKid();return}
+  if(a==='tf'){view.q.ans[view.q.i]=v==='true';renderKid();return}
+  if(a==='prev'){view.q.i--;renderKid();return}
+  if(a==='next'){const Q=view.q;if(Q.i<Q.list.length-1){Q.i++;renderKid()}else{const blank=Q.ans.filter(x=>x==null||x==='').length;if(blank&&!Q.warned){Q.warned=1;toast(`Còn ${blank} câu chưa trả lời. Bấm Nộp bài lần nữa nếu con muốn nộp luôn.`);return}submit()}return}
+  if(a==='copyReport'){const t=reportText();const box=$('repBox');box.value=t;box.hidden=false;
+    try{navigator.clipboard.writeText(t).then(()=>toast('Đã sao chép báo cáo'),()=>{box.select();toast('Hãy chọn và sao chép nội dung bên dưới')})}catch(e){box.select()}return}
+  if(a==='sample'){$('jsonIn').value=JSON.stringify(SAMPLE,null,2);return}
+  if(a==='import'){const m=$('impMsg');let w;try{w=JSON.parse($('jsonIn').value)}catch(e){m.innerHTML=`<p class="pill down">JSON chưa đúng cú pháp: ${esc(e.message)}</p>`;return}
+    const E=validate(w);if(E.length){m.innerHTML='<ul>'+E.slice(0,12).map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';return}
+    S.weeks=S.weeks.filter(x=>x.id!==w.id);S.weeks.push(w);if(!S.weekStart[w.id])S.weekStart[w.id]=ymd(monday(today()));S.week=w.id;save();renderParent();toast('Đã thêm '+w.title);return}
+  if(a==='delWeek'){S.weeks=S.weeks.filter(x=>x.id!==v);if(S.week===v)S.week='w1';save();renderParent();return}
+  if(a==='reset'){if(Date.now()-resetArm>4000){resetArm=Date.now();el.textContent='Bấm lần nữa để xác nhận xóa';setTimeout(()=>{if($('resetBtn'))$('resetBtn').textContent='Xóa toàn bộ tiến độ'},4000);return}
+    const keep=S.weeks;S=def();S.weeks=keep;S.resetAt=Date.now();S.setAt=Date.now();S.weekStart.w1=ymd(monday(today()));save();renderParent();toast('Đã xóa tiến độ');return}
+}
+function mergeState(a,b){
+  const R=Math.max(a.resetAt||0,b.resetAt||0),results={};
+  const sig=x=>x.t?'t'+x.t:[x.date,x.secs,x.pct,x.ok,x.total,x.level,(x.wrong||[]).join('.')].join('|');
+  for(const src of [a,b])for(const k in (src.results||{}))for(const x of src.results[k]){if(R&&(x.t||0)<R)continue;(results[k]=results[k]||{})[sig(x)]=x}
+  let stars=0;
+  for(const k in results){results[k]=Object.values(results[k]).sort((p,q)=>p.date<q.date?-1:p.date>q.date?1:(p.t||0)-(q.t||0));
+    results[k].forEach((x,i)=>{stars+=x.ok+(i===0?5:0)+(x.pct===100?3:0)})}
+  const rd=R?ymd(new Date(R)):'';
+  const ad=new Set(Object.values(results).flat().map(x=>x.date));
+  const days=[...new Set([...(a.days||[]),...(b.days||[])])].filter(d=>!R||(d>=rd&&ad.has(d))).sort();
+  const badges=[...new Set([...((a.resetAt||0)===R?a.badges||[]:[]),...((b.resetAt||0)===R?b.badges||[]:[])])];
+  const st=(b.setAt||0)>(a.setAt||0)?b:a;const out=Object.assign(def(),a,{results,days,badges,stars,resetAt:R,setAt:Math.max(a.setAt||0,b.setAt||0)});
+  for(const k of SET_FIELDS)if(st[k]!==undefined)out[k]=st[k];
+  delete out._sig;return out;
+}
+let syncing=false,syncAgain=false;
+const setSync=t=>{const e=$('sync');if(e)e.textContent=t};
+async function sync(){
+  const d=window.FamDB&&FamDB.open('lop4');if(!d)return;
+  if(syncing){syncAgain=true;return}syncing=true;setSync('Đang đồng bộ…');
+  try{const doc=d.doc('state/main'),r=await doc.get();const before=JSON.stringify(S);
+    if(r.exists){S=mergeState(S,Object.assign(def(),r.data()));S._sig=undefined;stamp();checkBadges();saveLocal()}
+    const mine=Object.assign({},S);delete mine._sig;
+    await doc.set(mine);
+    setSync('Đã lưu vào kho chung ✓');
+    if(JSON.stringify(S)!==before){stats();if(tab==='kid'&&view.name==='home')renderKid()}
+  }catch(e){setSync('Chưa có mạng, đang lưu trên máy này')}
+  syncing=false;if(syncAgain){syncAgain=false;sync()}
+}
+if(window.FamDB){FamDB.codeForm($('famCode'));addEventListener('online',sync)}
+fetch('tuan.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(ws=>{repoWeeks=(Array.isArray(ws)?ws:[]).filter(w=>w&&w.id!=='w1'&&!validate(w).length);if(repoWeeks.length&&tab==='kid'&&view.name==='home')renderKid()}).catch(()=>{});
+setTimeout(sync,300);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.tagName==='SELECT')return;act(b.dataset.act,b.dataset.v,b)});
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.id==='weekSel'){S.week=t.value;save();renderKid();return}
+  if(t.dataset.act==='status'||t.dataset.act==='pri'){setTopic(t.dataset.v,t.dataset.act==='status'?'status':'priority',t.value);save();renderParent()}});
+
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  cv.width=innerWidth;cv.height=innerHeight;const cols=['#ffc23a','#ff6b5b','#2f5bea','#13a39a','#ff8a1f'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[i%5],a:Math.random()*6,life:0});
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.life<160&&p.y<cv.height+20);
+  for(const p of parts){p.life++;p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}
+  raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+
+renderKid();
+}
+</script>
+</body>
+</html>
