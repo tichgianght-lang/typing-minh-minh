@@ -1,0 +1,8 @@
+{
+  "app": "go-10-ngon",
+  "customLessons": [
+    { "title": "Từ vựng: Màu sắc", "lang": "en", "text": "red blue green yellow pink black white orange purple brown" },
+    { "title": "Câu hỏi làm quen", "lang": "en", "text": "What is your name? How old are you? Where do you live? I live in Hanoi." },
+    { "title": "Ca dao: Công cha", "lang": "vi", "text": "Công cha như núi Thái Sơn. Nghĩa mẹ như nước trong nguồn chảy ra." }
+  ]
+}
