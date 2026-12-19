@@ -533,7 +533,7 @@ async function sync(){
     await doc.set(mine);
     setSync('Đã lưu vào kho chung ✓');
     if(JSON.stringify(S)!==before){stats();if(tab==='kid'&&view.name==='home')renderKid()}
-  }catch(e){setSync('Chưa có mạng, đang lưu trên máy này')}
+  }catch(e){setSync('Chưa nối được kho chung ('+FamDB.lastError()+'), đang lưu trên máy này')}
   syncing=false;if(syncAgain){syncAgain=false;sync()}
 }
 if(window.FamDB){FamDB.codeForm($('famCode'));addEventListener('online',sync)}

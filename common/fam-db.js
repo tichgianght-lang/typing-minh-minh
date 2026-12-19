@@ -16,15 +16,18 @@
   const has = () => !!(window.FB_CONFIG && window.FB_CONFIG.apiKey && window.firebase && firebase.firestore);
   const timeout = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r({ code: 'unavailable', message: 'timeout' }), ms))]);
 
-  let fsP = null;
+  let fsP = null, lastError = '';
+  const errCode = e => String((e && (e.code || e.message)) || e || 'không rõ').replace(/^auth\//, '').slice(0, 80);
   function fs() {
     if (!fsP) fsP = (async () => {
       if (!firebase.apps.length) firebase.initializeApp(window.FB_CONFIG);
+      // Dùng long-polling: chạy được cả ở mạng/điện thoại chặn kết nối luồng (WebChannel) của Firestore
+      if (!fs.set) { fs.set = 1; try { firebase.firestore().settings({ experimentalForceLongPolling: true, merge: true }); } catch (e) { /* */ } }
       if (window.FB_EMULATOR && !fs.emu) { fs.emu = 1; firebase.auth().useEmulator('http://127.0.0.1:9099'); firebase.firestore().useEmulator('127.0.0.1', 8080); }
       if (!firebase.auth().currentUser) await firebase.auth().signInAnonymously();
       return firebase.firestore();
     })().catch(e => { fsP = null; throw e; });
-    return timeout(fsP, 15000);
+    return timeout(fsP, 30000).catch(e => { lastError = errCode(e); throw e; });
   }
   const unpack = sn => { let d = null; if (sn.exists) { const x = sn.data(); try { d = typeof x.j === 'string' ? JSON.parse(x.j) : x; } catch (e) { d = null; } } return d; };
 
@@ -36,11 +39,11 @@
     const path = p => { const i = p.indexOf('/'); return base + p.slice(0, i) + '/' + p.slice(i + 1); };
     return {
       doc: p => ({
-        get: async () => { const f = await fs(); const sn = await timeout(f.doc(path(p)).get(), 15000); const d = unpack(sn); return { exists: d != null, data: () => d }; },
-        set: async d => { const f = await fs(); await timeout(f.doc(path(p)).set({ j: JSON.stringify(d), at: Date.now() }), 20000); }
+        get: async () => { const f = await fs(); const sn = await timeout(f.doc(path(p)).get(), 30000).catch(e => { lastError = errCode(e); throw e; }); const d = unpack(sn); return { exists: d != null, data: () => d }; },
+        set: async d => { const f = await fs(); await timeout(f.doc(path(p)).set({ j: JSON.stringify(d), at: Date.now() }), 30000).catch(e => { lastError = errCode(e); throw e; }); }
       }),
       collection: c => ({
-        get: async () => { const f = await fs(); const q = await timeout(f.collection(base + c).get(), 20000); return { docs: q.docs.map(sn => { const d = unpack(sn); return { id: sn.id, data: () => d }; }).filter(x => x.data() != null) }; }
+        get: async () => { const f = await fs(); const q = await timeout(f.collection(base + c).get(), 30000).catch(e => { lastError = errCode(e); throw e; }); return { docs: q.docs.map(sn => { const d = unpack(sn); return { id: sn.id, data: () => d }; }).filter(x => x.data() != null) }; }
       })
     };
   }
@@ -49,8 +52,8 @@
   async function check(code) {
     code = clean(code);
     if (code.length < 25 || !has()) return 'bad';
-    try { const f = await fs(); const sn = await timeout(f.doc('families/' + code + '/family/main').get(), 15000); return sn.exists ? 'ok' : 'bad'; }
-    catch (e) { return (e && e.code === 'permission-denied') ? 'bad' : 'offline'; }
+    try { const f = await fs(); const sn = await timeout(f.doc('families/' + code + '/family/main').get(), 30000); return sn.exists ? 'ok' : 'bad'; }
+    catch (e) { lastError = errCode(e); try { console.warn('FamDB', e); } catch (x) { /* */ } return (e && e.code === 'permission-denied') ? 'bad' : 'offline'; }
   }
 
   /** Ô nhập mã gia đình (chỉ hiện khi máy chưa có mã). */
@@ -65,7 +68,7 @@
       const c = el.querySelector('#famCodeIn').value; msg.textContent = 'Đang kiểm tra…';
       const r = await check(c);
       if (r === 'ok') { try { localStorage.setItem(CODE_KEY, clean(c)); } catch (e) { /* */ } location.reload(); }
-      else msg.textContent = r === 'offline' ? 'Chưa có mạng, thử lại sau.' : 'Mã chưa đúng, bố mẹ kiểm tra lại nhé.';
+      else msg.textContent = r === 'offline' ? 'Chưa kết nối được kho chung (mã lỗi: ' + lastError + '). Bấm thử lại; nếu vẫn lỗi, chụp màn hình gửi Claude.' : 'Mã chưa đúng, bố mẹ kiểm tra lại nhé.';
     });
   }
 
@@ -74,5 +77,5 @@
     navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {});
   }
 
-  window.FamDB = { open, check, codeForm, code: getCode };
+  window.FamDB = { open, check, codeForm, code: getCode, lastError: () => lastError };
 })();
